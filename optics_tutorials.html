@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanessa's Optics Masterclass</title>
+    <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] } };</script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #2980b9; --secondary: #c0392b; --accent: #d35400;
+            --bg: #f4f6f9; --panel-bg: #ffffff; --text: #2c3e50;
+            --border: #dcdde1; --hint-bg: #fcf3cf; --solution-bg: #eaf2f8;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; overflow-x: hidden; }
+        #app-container { background: var(--panel-bg); padding: 40px 50px; border-radius: 12px; box-shadow: 0 12px 35px rgba(0,0,0,0.08); max-width: 900px; width: 100%; min-height: 600px; display: flex; flex-direction: column; border: 1px solid var(--border); }
+        
+        .slide { display: none; flex-grow: 1; animation: fadeIn 0.3s ease-in-out; }
+        .slide.active { display: block; }
+        .badge { display: inline-block; background: var(--primary); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .prac-badge { background: var(--secondary); }
+        h2 { color: var(--text); border-bottom: 3px solid var(--primary); padding-bottom: 10px; margin-top: 0; font-size: 1.8rem; }
+        
+        .analogy { background: rgba(243, 156, 18, 0.1); border-left: 5px solid var(--accent); padding: 18px; border-radius: 0 8px 8px 0; margin: 20px 0; font-style: italic; color: #b9770e; font-size: 1.1rem; }
+        .content, .question { font-size: 1.15rem; line-height: 1.6; color: #34495e; }
+        .question { font-weight: bold; background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid var(--border); }
+        
+        .hint-section { display: none; background: var(--hint-bg); border-left: 5px solid var(--accent); padding: 15px; margin-top: 15px; border-radius: 6px; font-size: 1.05rem; color: #935116; }
+        .solution-section { display: none; background: var(--solution-bg); border-left: 5px solid var(--primary); padding: 20px; margin-top: 15px; border-radius: 6px; font-size: 1.05rem; }
+        .visible { display: block; animation: slideDown 0.3s; }
+        .step-title { font-weight: bold; color: var(--primary); display: block; margin-bottom: 5px; text-transform: uppercase; font-size: 0.9rem;}
+        .step { margin-bottom: 15px; }
+        
+        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+        button { background: var(--primary); color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .btn-hint { background: var(--accent); }
+        .btn-solve { background: var(--secondary); }
+        
+        /* High-DPI Canvas Styling */
+        .canvas-container { width: 100%; height: 220px; margin: 25px 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.03); position: relative; }
+        canvas { display: block; width: 100%; height: 100%; }
+        
+        .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; border-top: 1px solid var(--border); padding-top: 15px; color: #7f8c8d; font-weight: bold; }
+        .nav-instruction { font-size: 0.95rem; background: #ecf0f1; padding: 8px 15px; border-radius: 20px; color: #2c3e50; display: inline-block;}
+        ul { padding-left: 25px; } li { margin-bottom: 10px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        </div>
+
+    <script>
+        // ============================================================================
+        // SECTION 1: SLIDE TEXTS & DATA REPOSITORY
+        // All text content, analogies, and practice problems are centralized here.
+        // ============================================================================
+        const SLIDES_DATA = [
+            {
+                type: 'title',
+                content: `
+                    <h1 style="font-size: 3.2rem; color: var(--primary); text-align: center; margin-top: 60px;">Optics Masterclass</h1>
+                    <h3 style="text-align: center; color: var(--text-light); font-weight: 400; margin-bottom: 50px;">Sharp Visualisations & Exam Practice</h3>
+                    <div style="text-align: center;">
+                        <div class="nav-instruction"><strong>Navigate using your keyboard's &larr; &uarr; &darr; &rarr; Arrow Keys</strong></div>
+                        <p style="color: #95a5a6; margin-top:20px;">Your progress is automatically saved.</p>
+                    </div>`
+            },
+            { type: 'concept', badge: '1. Fundamentals', title: '1. What is Light?', content: `<p>Light is an <strong>Electromagnetic (EM) Wave</strong>. It is pure energy propagating through space via alternating electrical and magnetic fields.</p>`, vis: 'v_light_source' },
+            { type: 'concept', badge: '1. Fundamentals', title: '2. The Shape of the Wave', content: `<p>These two fields are coupled together. They oscillate perfectly perpendicular to each other as they travel forward at $c_0 \\approx 3 \\times 10^8 \\text{ m/s}$.</p>`, vis: 'v_em_wave' },
+            { type: 'concept', badge: '1. Fundamentals', title: '3. The Piano Keyboard Analogy', content: `<div class="analogy">Imagine an infinite piano keyboard. Deep bass notes on the left, piercing treble on the right. The EM Spectrum is exactly like this.</div>`, vis: 'v_piano' },
+            { type: 'concept', badge: '1. Fundamentals', title: '4. The Visible Spectrum', content: `<p>The "visible light" our eyes can see is just one tiny octave right in the middle of this massive keyboard (400 nm to 750 nm).</p>`, vis: 'v_spectrum' },
+            { type: 'concept', badge: '1. Fundamentals', title: '5. Wave-Particle Duality', content: `<p>Light has a split personality. Usually, it acts like a continuous wave. But sometimes, it acts like a stream of tiny energy packets called <strong>Photons</strong>.</p>`, vis: 'v_duality' },
+            { type: 'concept', badge: '1. Fundamentals', title: '6. Photon Energy', content: `<p>The energy of a single photon is tied to its frequency: $E = h \\cdot \\nu$. Violet light has higher frequency, so it packs more punch than red light.</p>`, vis: 'v_photons' },
+            { type: 'concept', badge: '2. Geometric Optics', title: '7. Geometric Optics', content: `<p>Calculating exact ripples of EM waves is exhausting. When objects are larger than the light's wavelength, we draw light as a straight geometric ray.</p>`, vis: 'v_geom' },
+            { type: 'concept', badge: '2. Fermat\'s Principle', title: '8. The Lifeguard Analogy', content: `<div class="analogy">To save a swimmer diagonally away, you run further on the fast sand before cutting into the slow water. You optimize for time!</div><p>Light does the exact same thing. It finds the path of <strong>Least Time</strong>.</p>`, vis: 'v_lifeguard' },
+            { type: 'concept', badge: '2. Fermat\'s Principle', title: '9. Fermat\'s Principle', content: `<p>Fermat's principle states that light will tend towards a "stable path" between point A and point B, where the traversal time takes a minimum value.</p>`, vis: 'v_fermat' },
+            { type: 'concept', badge: '2. Fermat\'s Principle', title: '10. The Optical Path', content: `<p>Because of Fermat's Principle, time matters more than physical distance. We measure this via the <strong>Optical Path ($\\Lambda_{opt}$)</strong>.</p>$$ \\Lambda_{opt} = n \\cdot L_{geometric} $$`, vis: 'v_opt_path' },
+            { type: 'concept', badge: '2. Fermat\'s Principle', title: '11. The Law of Reflection', content: `<p>To take the fastest path when bouncing off a mirror, the angle the light hits the mirror <em>must</em> equal the angle it bounces off.</p>$$ \\alpha_1 = \\alpha_2 $$`, vis: 'v_law_ref' },
+            { type: 'concept', badge: '2. Fermat\'s Principle', title: '12. Specular vs Diffuse Reflection', content: `<p>Why can you see your reflection in a mirror, but not in a white wall?</p><ul><li><strong>Specular:</strong> Smooth surface. Parallel rays bounce parallel.</li><li><strong>Diffuse:</strong> Bumpy surface. Rays scatter randomly.</li></ul>`, vis: 'v_spec_diff' },
+            { type: 'concept', badge: '3. Refraction', title: '13. What is Refraction?', content: `<p>When light hits a denser material at an angle, it slows down. Because one side of the wave hits the dense material first, it twists the beam.</p>`, vis: 'v_refr_wave' },
+            { type: 'concept', badge: '3. Refraction', title: '14. The Shopping Cart Analogy', content: `<div class="analogy">Pushing a shopping cart from smooth pavement onto thick mud at an angle makes the first wheel slow down, twisting the whole cart.</div><p>Light twists the exact same way!</p>`, vis: 'v_cart' },
+            { type: 'concept', badge: '3. Refraction', title: '15. Speed Racing: Refractive Index', content: `<p>To quantify this slowdown, we use the <strong>Refractive Index ($n$)</strong>. It compares the speed in a vacuum ($c_0$) to the speed in the medium ($c_i$): $n_i = c_0 / c_i$.</p>`, vis: 'v_index' },
+            { type: 'concept', badge: '3. Refraction', title: '16. Snell\'s Law', content: `<p>By substituting the refractive index into the time derivative, we get the master equation for optics: <strong>Snell's Law</strong>.</p>$$ n_1 \\cdot \\sin\\alpha_1 = n_2 \\cdot \\sin\\alpha_2 $$`, vis: 'v_snell' },
+            { type: 'concept', badge: '3. Refraction', title: '17. Bending Rules', content: `<p><strong>Less Dense &rarr; Denser:</strong> Bends <em>toward</em> the normal.<br><strong>Denser &rarr; Less Dense:</strong> Bends <em>away from</em> the normal.</p>`, vis: 'v_bend' },
+            { type: 'concept', badge: '3. Refraction', title: '18. Approaching the Limit', content: `<p>If light moves from Dense to Less Dense, it bends away from the normal. As you increase the input angle, the output angle approaches $90^\\circ$ (the Critical Angle).</p>`, vis: 'v_crit' },
+            { type: 'concept', badge: '3. Refraction', title: '19. Total Internal Reflection (TIR)', content: `<p>If you push the angle past the critical angle ($\\epsilon_2 > \\epsilon_{2TR}$), the math breaks. The light cannot escape and perfectly reflects!</p>$$ \\sin\\epsilon_{2TR} = \\frac{n_1}{n_2} $$`, vis: 'v_tir_math' },
+            { type: 'concept', badge: '3. Refraction', title: '20. TIR in Action', content: `<p>Watch the light source sweep. Once it passes the critical threshold, it stops refracting and perfectly reflects!</p>`, vis: 'v_tir' },
+            { type: 'concept', badge: '3. Refraction', title: '21. Dispersion', content: `<p>Glass slows down blue light slightly more than red light. Because they slow down differently, they bend differently through a prism!</p>`, vis: 'v_prism' },
+            { type: 'concept', badge: '4. Devices', title: '22. Fiber Optics Intro', content: `<p>Optical waveguides function entirely on the principle of total reflection to transmit data.</p><p>They consist of a glass <strong>Core</strong> ($n_{co}$) surrounded by <strong>Cladding</strong> ($n_{cl}$).</p>`, vis: 'v_fiber_intro' },
+            { type: 'concept', badge: '4. Devices', title: '23. Trapped Light', content: `<p>Because $n_{co} > n_{cl}$, light that enters correctly will hit the core-cladding boundary past the critical angle and bounce endlessly.</p>`, vis: 'v_fiber' },
+            { type: 'concept', badge: '4. Devices', title: '24. Numerical Aperture (NA)', content: `<p>A fiber only traps light if it enters at a shallow enough angle. This acceptance cone is the <strong>Numerical Aperture</strong>.</p>$$ NA = \\sqrt{n_{co}^2 - n_{cl}^2} $$`, vis: 'v_na' },
+            { type: 'concept', badge: '4. Devices', title: '25. The Black Box Delay', content: `<p>An imaging system's job is to delay partial beams so their traversal times become identical, forcing them to meet at a focal point.</p>`, vis: 'v_lens_delay' },
+            { type: 'concept', badge: '4. Devices', title: '26. Converging (Convex) Lenses', content: `<p><strong>Convex Lenses</strong> curve outwards on both sides. They bring parallel beams into convergence at a real focal point ($f'$ is positive).</p>`, vis: 'v_convex' },
+            { type: 'concept', badge: '4. Devices', title: '27. Diverging (Concave) Lenses', content: `<p><strong>Concave Lenses</strong> have surfaces that curve inwards. They spread parallel beams of light apart ($f'$ is negative).</p>`, vis: 'v_concave' },
+            { type: 'concept', badge: '4. Devices', title: '28. The Lensmaker\'s Equation', content: `<p>Lensmakers create lenses according to this exact formula to determine curvature radii ($r_1, r_2$):</p>$$ \\frac{1}{f'} = (n_2 - 1) \\left(\\frac{1}{r_1} - \\frac{1}{r_2}\\right) $$`, vis: 'v_lensmaker' },
+            { type: 'concept', badge: '4. Devices', title: '29. The Rules of Signs (DIN 1335)', content: `<p>When calculating images, we strictly follow Cartesian coordinate rules. The object is always on the negative $X$ axis.</p>`, vis: 'v_numberline' },
+            { type: 'concept', badge: '4. Devices', title: '30. The Imaging Equation', content: `<p>To find exactly where an image will appear, we use the Imaging Equation:</p>$$ \\frac{1}{f'} = \\frac{1}{a'} - \\frac{1}{a} $$`, vis: 'v_imaging' },
+            { type: 'concept', badge: '4. Devices', title: '31. Magnification', content: `<p>Linear magnification ($\\beta'$) determines the scale of the image: $\\beta' = a' / a$.</p><p><strong>Refractive Power (Diopters)</strong> is your glasses prescription! ($D = 1/f'$).</p>`, vis: 'v_mag' },
+            { type: 'concept', badge: '4. Devices', title: '32. Spherical Aberration', content: `<p>Because we use spherical lenses instead of perfect 4th-order shapes, beams near the edges bend too sharply. This error is Spherical Aberration.</p>`, vis: 'v_aberration' },
+            
+            // Practice Questions (10 selected from the curriculum)
+            { type: 'practice', badge: 'Exam Q1', title: 'Diverging Lens Imaging', 
+              question: 'A diverging lens spreads rays as though from a point 20 cm away. Find object distance $a$ to form an erect virtual image 1/3 the height of the object.', 
+              hint: '$f\' = -20 \\text{ cm}$. Magnification $\\beta\' = 1/3 \\implies a\' = a/3$.', 
+              solution: '<span class="step-title">Calculation:</span><div class="step">$\\frac{1}{-20} = \\frac{3}{a} - \\frac{1}{a} = \\frac{2}{a} \\implies a = \\mathbf{-40 \\text{ cm}}$.</div>' },
+            { type: 'practice', badge: 'Exam Q2', title: 'Object Distance', 
+              question: 'A diverging lens has $f\' = -25 \\text{ cm}$. Where must an insect be located to create a virtual image 20 cm in front of the lens?', 
+              hint: 'Virtual image in front means $a\' = -20 \\text{ cm}$.', 
+              solution: '<span class="step-title">Calculation:</span><div class="step">$\\frac{1}{a} = \\frac{1}{-20} - \\frac{1}{-25} = -0.01 \\implies a = \\mathbf{-100 \\text{ cm}}$.</div>' },
+            { type: 'practice', badge: 'Exam Q3', title: 'The Bessel Method', 
+              question: 'Distance between object and screen is 150 cm, displacement of lens system is 133.3 cm. A second lens has $f_2 = 50 \\text{ mm}$, gap is 1.2 mm. Find $f_1$.', 
+              hint: '$f_{tot} = \\frac{e^2 - d^2}{4e}$. Then use $\\frac{1}{f_{tot}} = \\frac{1}{f_1} + \\frac{1}{f_2} - \\frac{gap}{f_1 f_2}$', 
+              solution: '<span class="step-title">Calculation:</span><div class="step">$f_{tot} = 78.85 \\text{ mm}$. Solving for $f_1 \\implies \\mathbf{-133 \\text{ mm}}$.</div>' },
+            { type: 'practice', badge: 'Exam Q4', title: 'Combined Lenses', 
+              question: 'Lens 1 has $f_1 = 10 \\text{ cm}$. Lens 2 has $f_2 = 20 \\text{ cm}$. They are in contact. What is the overall focal length? Converging or diverging?', 
+              hint: 'Refractive powers add up: $\\frac{1}{f_{tot}} = \\frac{1}{f_1} + \\frac{1}{f_2}$', 
+              solution: '<span class="step-title">Calculation:</span><div class="step">$f_{tot} = \\frac{10 \\cdot 20}{10 + 20} = \\mathbf{6.67 \\text{ cm}}$. Positive = **Converging**</div>' },
+            { type: 'practice', badge: 'Exam Q5', title: 'Brewster\'s Reflection', 
+              question: 'Light from air hits a substance at $58^\\circ$. Reflected and refracted rays are perpendicular. Find the refractive index and critical angle.', 
+              hint: 'Perpendicular rays mean Brewster\'s Angle: $\\tan(\\alpha_B) = n_2/n_1$.', 
+              solution: '<span class="step-title">Calculation:</span><div class="step">$n = \\tan(58^\\circ) \\approx \\mathbf{1.60}$. <br> $\\alpha_c = \\arcsin(1/1.60) \\approx \\mathbf{38.7^\\circ}$.</div>' },
+            { type: 'practice', badge: 'Exam Q6', title: 'Brewster\'s Angle II', 
+              question: 'A ray falls from air at $56^\\circ$. Reflected and refracted rays are perpendicular. Determine the refractive index and critical angle.', 
+              hint: 'Same logic as Q5! $\\tan(\\alpha_B) = n$.', 
+              solution: '<span class="step-title">Calculation:</span><div class="step">$n = \\tan(56^\\circ) \\approx \\mathbf{1.48}$. <br> $\\alpha_c = \\arcsin(1/1.48) \\approx \\mathbf{42.5^\\circ}$.</div>' },
+            { type: 'practice', badge: 'Exam Q7', title: 'Repeated Concepts', 
+              question: 'A ray falls from air at $58^\\circ$ onto the interface with a transparent substance. Reflected and refracted rays are perpendicular. Determine refractive index and critical angle.', 
+              hint: 'Wait a minute... haven\'t we seen this exact angle before?', 
+              solution: '<span class="step-title">Calculation:</span><div class="step">Identical to Q5. $n = \\mathbf{1.60}$, $\\alpha_c = \\mathbf{38.7^\\circ}$.</div>' },
+            { type: 'practice', badge: 'Exam Q8', title: 'The Magnifying Glass', 
+              question: 'A 12 mm arrow viewed through a lens ($f\' = 35 \\text{ mm}$) yields an upright, 3x magnified virtual image. Calculate object distance $a$.', 
+              hint: '$\\beta\' = +3 \\implies a\' = 3a$. Substitute into Imaging Eq.', 
+              solution: '<span class="step-title">Calculation:</span><div class="step">$\\frac{1}{35} = \\frac{1}{3a} - \\frac{1}{a} = \\frac{-2}{3a} \\implies a = \\mathbf{-23.33 \\text{ mm}}$.</div>' },
+            { type: 'practice', badge: 'Exam Q9', title: 'Bessel Method II', 
+              question: 'Distance $e = 150 \\text{ cm}$, displacement $d = 133.3 \\text{ cm}$. $f_2 = 50 \\text{ mm}$, gap = 1.2 mm. What is $f_1$?', 
+              hint: 'This is identically Q3 with the exact same numbers. Professors reuse questions!', 
+              solution: '<span class="step-title">Calculation:</span><div class="step">$f_1 = \\mathbf{-133 \\text{ mm}}$.</div>' },
+            { type: 'practice', badge: 'Exam Q10', title: 'Numerical Aperture Proof', 
+              question: 'Prove that $NA = \\sin(\\alpha_{max}) = \\sqrt{n_{core}^2 - n_{clad}^2}$ for a step index fiber.', 
+              hint: 'Use Snell\'s law at entrance, TIR at boundary, and $\\sin(x)^2 + \\cos(x)^2 = 1$.', 
+              solution: '<span class="step-title">Proof:</span><div class="step">1. Entrance: $n_0 \\sin(\\alpha_{max}) = n_{co} \\sin(\\alpha_r)$<br>2. Boundary: $\\sin(\\alpha_c) = n_{cl}/n_{co}$<br>3. Geometry: $\\alpha_r + \\alpha_c = 90^\\circ \\implies \\sin(\\alpha_r) = \\cos(\\alpha_c)$<br>4. Substitute: $n_0 \\sin(\\alpha_{max}) = n_{co} \\sqrt{1 - \\sin^2(\\alpha_c)} = \\sqrt{n_{co}^2 - n_{clad}^2}$.</div>' },
+            
+            { type: 'title', content: `<h2>Congratulations!</h2><div class="content"><p>You have successfully conquered the Optics module and all practice problems.</p><ul><li>Light seeks the path of least time (Fermat).</li><li>Snell's Law governs all bending.</li><li>Total Internal Reflection only happens from Dense to Less Dense.</li><li>In the Imaging Equation, object distance ($a$) is always negative!</li></ul></div>` }
+        ];
+
+        // ============================================================================
+        // SECTION 2: VISUALIZATION REPOSITORY (WIDGETS)
+        // All Canvas drawing logic is centralized here. Sharpness is guaranteed by DPR scaling.
+        // ============================================================================
+        const WIDGETS = {
+            v_light_source: (ctx, w, h, time) => {
+                for(let i=0; i<6; i++) {
+                    let r = (time*20 + i*40) % (w/2);
+                    ctx.beginPath(); ctx.arc(w/2, h/2, r, 0, Math.PI*2); ctx.strokeStyle = `rgba(41, 128, 185, ${1 - r/(w/2)})`; ctx.lineWidth = 3; ctx.stroke();
+                }
+                ctx.beginPath(); ctx.arc(w/2, h/2, 10, 0, Math.PI*2); ctx.fillStyle = '#f39c12'; ctx.fill();
+            },
+            v_em_wave: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(0, h/2); for(let i=0; i<w; i++) ctx.lineTo(i, h/2 + 60*Math.sin(i*0.02 - time*2)); ctx.strokeStyle = '#2980b9'; ctx.lineWidth = 3; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, h/2); for(let i=0; i<w; i++) ctx.lineTo(i, h/2 + 60*Math.cos(i*0.02 - time*2)); ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 3; ctx.setLineDash([5,5]); ctx.stroke(); ctx.setLineDash([]);
+                ctx.fillStyle = '#2c3e50'; ctx.font = "bold 14px Arial"; ctx.fillText("Electric Field", 10, 20); ctx.fillText("Magnetic Field", 10, h-10);
+            },
+            v_piano: (ctx, w, h, time) => {
+                ctx.fillStyle = '#333'; ctx.fillRect(0, 20, w, h-40);
+                for(let i=10; i<w-10; i+=30) { ctx.fillStyle='#fff'; ctx.fillRect(i, 25, 25, h-50); }
+                for(let i=35; i<w-20; i+=30) { if(i%90 !== 5) { ctx.fillStyle='#111'; ctx.fillRect(i-8, 25, 16, h/2); } }
+                let grad = ctx.createLinearGradient(0,0,w,0);
+                grad.addColorStop(0,"rgba(192, 57, 43, 0.6)"); grad.addColorStop(0.5,"rgba(46, 204, 113, 0.6)"); grad.addColorStop(1,"rgba(142, 68, 173, 0.6)");
+                ctx.fillStyle = grad; ctx.fillRect(0, 20, w, h-40);
+            },
+            v_spectrum: (ctx, w, h, time) => {
+                let grad = ctx.createLinearGradient(0,0,w,0);
+                grad.addColorStop(0, "#34495e"); grad.addColorStop(0.4, "#c0392b"); grad.addColorStop(0.5, "#2ecc71"); grad.addColorStop(0.6, "#8e44ad"); grad.addColorStop(1, "#34495e");
+                ctx.fillStyle = grad; ctx.fillRect(0, 20, w, h-40);
+                ctx.fillStyle = "#fff"; ctx.font = "bold 16px Arial";
+                ctx.textAlign = "left"; ctx.fillText("Radio / Wi-Fi", 10, h/2 + 5); 
+                ctx.textAlign = "center"; ctx.fillText("Visible Light", w/2, h/2 + 5); 
+                ctx.textAlign = "right"; ctx.fillText("X-Rays", w-10, h/2 + 5); ctx.textAlign = "left";
+            },
+            v_colors: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(0, h/4); for(let i=0; i<w; i++) ctx.lineTo(i, h/4 + 20*Math.sin(i*0.02 - time)); ctx.strokeStyle = '#c0392b'; ctx.lineWidth=3; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, 3*h/4); for(let i=0; i<w; i++) ctx.lineTo(i, 3*h/4 + 20*Math.sin(i*0.08 - time*2)); ctx.strokeStyle = '#8e44ad'; ctx.lineWidth=3; ctx.stroke();
+            },
+            v_duality: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(w/12, h/2); ctx.quadraticCurveTo(w/4, 10, 5*w/12, h/2); ctx.quadraticCurveTo(7*w/12, h-10, 3*w/4, h/2); ctx.strokeStyle = '#2980b9'; ctx.lineWidth = 4; ctx.stroke();
+                ctx.fillStyle = "#7f8c8d"; ctx.font = "bold 20px Arial"; ctx.textAlign="center"; ctx.fillText("OR", w/2, h/2 + 5);
+                ctx.fillStyle = "#d35400"; 
+                ctx.beginPath(); ctx.arc(3*w/4 + 10*Math.sin(time), h/2, 10, 0, Math.PI*2); ctx.fill();
+                ctx.beginPath(); ctx.arc(3*w/4 + 50 + 10*Math.sin(time+1), h/2 - 20, 10, 0, Math.PI*2); ctx.fill();
+                ctx.beginPath(); ctx.arc(3*w/4 + 100 + 10*Math.sin(time+2), h/2 + 20, 10, 0, Math.PI*2); ctx.fill();
+                ctx.textAlign="left";
+            },
+            v_photons: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(w-50, 20); ctx.lineTo(w-50, h-20); ctx.strokeStyle='#bdc3c7'; ctx.lineWidth=10; ctx.stroke();
+                let rx = (time*50) % (w-50); ctx.beginPath(); ctx.arc(rx, h/4, 10, 0, Math.PI*2); ctx.fillStyle='#c0392b'; ctx.fill();
+                let vx = (time*150) % w; ctx.beginPath(); ctx.arc(vx, 3*h/4, 10, 0, Math.PI*2); ctx.fillStyle='#8e44ad'; ctx.fill();
+                if(vx > w-50 && vx < w-30) { ctx.beginPath(); ctx.arc(w-50, 3*h/4, 25, 0, Math.PI*2); ctx.fillStyle='rgba(142, 68, 173, 0.5)'; ctx.fill(); }
+            },
+            v_geom: (ctx, w, h, time) => {
+                for(let i=0; i<w/3; i+=20) { ctx.beginPath(); ctx.moveTo(50+i, 50); ctx.lineTo(50+i, h-50); ctx.strokeStyle='#2980b9'; ctx.lineWidth=2; ctx.stroke(); }
+                ctx.beginPath(); ctx.moveTo(w/2, h/2); ctx.lineTo(w-50, h/2); ctx.strokeStyle='#e74c3c'; ctx.lineWidth=4; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(w-70, h/2-10); ctx.lineTo(w-50, h/2); ctx.lineTo(w-70, h/2+10); ctx.stroke();
+            },
+            v_lifeguard: (ctx, w, h, time) => {
+                ctx.fillStyle = '#fcf3cf'; ctx.fillRect(0,0,w/2,h); ctx.fillStyle = '#d6eaf8'; ctx.fillRect(w/2,0,w/2,h);
+                ctx.fillStyle = '#d35400'; ctx.font="bold 16px Arial"; ctx.fillText("SAND (Fast)", 20, 30); ctx.fillStyle = '#2980b9'; ctx.fillText("WATER (Slow)", w/2 + 20, 30);
+                let px = 50 + (time*50)%(w-100); ctx.beginPath(); ctx.arc(px, h/2, 8, 0, Math.PI*2); ctx.fillStyle='#2c3e50'; ctx.fill();
+            },
+            v_fermat: (ctx, w, h, time) => {
+                ctx.fillStyle = '#fcf3cf'; ctx.fillRect(0,0,w/2,h); ctx.fillStyle = '#d6eaf8'; ctx.fillRect(w/2,0,w/2,h);
+                ctx.beginPath(); ctx.moveTo(50, 50); ctx.lineTo(w-50, h-30); ctx.strokeStyle='#7f8c8d'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.moveTo(50, 50); ctx.lineTo(w/2, h-50); ctx.lineTo(w-50, h-30); ctx.strokeStyle='#c0392b'; ctx.lineWidth=4; ctx.stroke();
+                let cycle = (time*0.5) % 4; let cx, cy;
+                if(cycle < 2) { cx = 50 + (cycle/2)*(w/2 - 50); cy = 50 + (cycle/2)*(h-100); } else { cx = w/2 + ((cycle-2)/2)*(w/2 - 50); cy = h-50 + ((cycle-2)/2)*20; }
+                ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI*2); ctx.fillStyle='#2c3e50'; ctx.fill();
+            },
+            v_opt_path: (ctx, w, h, time) => {
+                ctx.fillStyle = '#ecf0f1'; ctx.fillRect(0, 20, w, 60); ctx.fillStyle = '#2c3e50'; ctx.font="14px Arial"; ctx.fillText("Vacuum (n = 1)", 10, 55);
+                ctx.fillStyle = '#d6eaf8'; ctx.fillRect(0, h/2 + 20, w, 60); ctx.fillStyle = '#2c3e50'; ctx.fillText("Glass (n = 1.5)", 10, h/2 + 55);
+                let x1 = (time*150) % w; ctx.beginPath(); ctx.arc(x1, 50, 10, 0, Math.PI*2); ctx.fillStyle='#f39c12'; ctx.fill();
+                let x2 = (time*100) % w; ctx.beginPath(); ctx.arc(x2, h/2 + 50, 10, 0, Math.PI*2); ctx.fillStyle='#c0392b'; ctx.fill();
+            },
+            v_law_ref: (ctx, w, h, time) => {
+                ctx.fillStyle = '#bdc3c7'; ctx.fillRect(w/4, h-40, w/2, 15);
+                ctx.beginPath(); ctx.moveTo(w/2, 20); ctx.lineTo(w/2, h-40); ctx.strokeStyle='#7f8c8d'; ctx.lineWidth=2; ctx.setLineDash([5,5]); ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.moveTo(w/4 + 50, 20); ctx.lineTo(w/2, h-40); ctx.lineTo(3*w/4 - 50, 20); ctx.strokeStyle='#f39c12'; ctx.lineWidth=4; ctx.stroke();
+                ctx.fillStyle = '#2c3e50'; ctx.font="bold 16px Arial"; ctx.fillText("α1 = α2", w/2 - 30, h/2);
+            },
+            v_spec_diff: (ctx, w, h, time) => {
+                ctx.fillStyle = '#bdc3c7'; ctx.fillRect(20, h-40, w/2 - 60, 10);
+                for(let i=50; i<=w/2-60; i+=40) { ctx.beginPath(); ctx.moveTo(i-30, 30); ctx.lineTo(i, h-40); ctx.lineTo(i+30, 30); ctx.strokeStyle='#f39c12'; ctx.lineWidth=2; ctx.stroke(); }
+                ctx.beginPath(); ctx.moveTo(w/2 + 20, h-40); for(let i=w/2+20; i<w-20; i+=10) ctx.lineTo(i, h-40 - Math.random()*15); ctx.strokeStyle='#7f8c8d'; ctx.stroke();
+                for(let i=w/2+50; i<=w-40; i+=40) { ctx.beginPath(); ctx.moveTo(i-30, 30); ctx.lineTo(i, h-50); ctx.lineTo(i + (Math.random()*60 - 30), 30); ctx.strokeStyle='#e74c3c'; ctx.lineWidth=2; ctx.stroke(); }
+            },
+            v_refr_wave: (ctx, w, h, time) => {
+                ctx.fillStyle = '#eaf2f8'; ctx.fillRect(0, 0, w, h/2); ctx.fillStyle = '#a9cce3'; ctx.fillRect(0, h/2, w, h);
+                for(let i=0; i<10; i++) {
+                    let y = (time*30 + i*40) % (h+100);
+                    ctx.beginPath();
+                    if(y < h/2) { ctx.moveTo(w/2 - 150, y-100); ctx.lineTo(w/2 + 150, y); } 
+                    else { ctx.moveTo(w/2 - 150, h/2 - 100 + (y-h/2)*0.6); ctx.lineTo(w/2 + 150, h/2 + (y-h/2)*0.6); }
+                    ctx.strokeStyle='#2980b9'; ctx.lineWidth=2; ctx.stroke();
+                }
+            },
+            v_cart: (ctx, w, h, time) => {
+                ctx.fillStyle = '#bdc3c7'; ctx.fillRect(0, 0, w, h/2); ctx.fillStyle = '#7f8c8d'; ctx.fillRect(0, h/2, w, h);
+                let cy = (time*50) % h; let ang = cy < h/2 ? Math.PI/4 : Math.PI/6;
+                ctx.save(); ctx.translate(w/2, cy); ctx.rotate(ang);
+                ctx.fillStyle='#e74c3c'; ctx.fillRect(-30, -40, 60, 80); 
+                ctx.fillStyle='#333'; ctx.beginPath(); ctx.arc(-35,-40,8,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(35,-40,8,0,Math.PI*2); ctx.fill();
+                ctx.beginPath(); ctx.arc(-35,40,8,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(35,40,8,0,Math.PI*2); ctx.fill();
+                ctx.restore();
+            },
+            v_refraction: (ctx, w, h, time) => {
+                ctx.fillStyle = '#eaf2f8'; ctx.fillRect(0, 0, w, h/2); ctx.fillStyle = '#a9cce3'; ctx.fillRect(0, h/2, w, h);
+                ctx.beginPath(); ctx.moveTo(w/2, 10); ctx.lineTo(w/2, h-10); ctx.strokeStyle='#7f8c8d'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.moveTo(w/4, 10); ctx.lineTo(w/2, h/2); ctx.lineTo(w/2 + 70, h-10); ctx.strokeStyle='#2980b9'; ctx.lineWidth=4; ctx.stroke();
+            },
+            v_index: (ctx, w, h, time) => {
+                ctx.fillStyle = '#ecf0f1'; ctx.fillRect(0, 0, w, h/2); ctx.fillStyle = '#2c3e50'; ctx.font="14px Arial"; ctx.fillText("Vacuum (1.0 c)", 20, 30);
+                ctx.fillStyle = '#d6eaf8'; ctx.fillRect(0, h/2, w, h); ctx.fillStyle = '#2c3e50'; ctx.fillText("Glass (0.66 c)", 20, h/2 + 30);
+                let x1 = (time*150) % w; ctx.beginPath(); ctx.arc(x1, h/4, 10, 0, Math.PI*2); ctx.fillStyle='#f39c12'; ctx.fill();
+                let x2 = (time*100) % w; ctx.beginPath(); ctx.arc(x2, 3*h/4, 10, 0, Math.PI*2); ctx.fillStyle='#c0392b'; ctx.fill();
+            },
+            v_snell: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(w/2, 20); ctx.lineTo(w/2, h-20); ctx.strokeStyle='#bdc3c7'; ctx.lineWidth=2; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(w/4, h/2); ctx.lineTo(3*w/4, h/2); ctx.stroke();
+                ctx.beginPath(); ctx.arc(w/2, h/2, 80, 0, Math.PI*2); ctx.strokeStyle='#7f8c8d'; ctx.stroke();
+                let a1 = 45 * Math.PI/180; let a2 = Math.asin(Math.sin(a1) / 1.5);
+                ctx.beginPath(); ctx.moveTo(w/2 - 80*Math.sin(a1), h/2 - 80*Math.cos(a1)); ctx.lineTo(w/2, h/2); ctx.strokeStyle='#e74c3c'; ctx.lineWidth=3; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(w/2, h/2); ctx.lineTo(w/2 + 80*Math.sin(a2), h/2 + 80*Math.cos(a2)); ctx.strokeStyle='#2980b9'; ctx.stroke();
+            },
+            v_bend: (ctx, w, h, time) => {
+                ctx.fillStyle='#eaf2f8'; ctx.fillRect(0,0,w/2-5,h); ctx.fillStyle='#d6eaf8'; ctx.fillRect(0,h/2,w/2-5,h/2);
+                ctx.fillStyle='#d6eaf8'; ctx.fillRect(w/2+5,0,w/2,h); ctx.fillStyle='#eaf2f8'; ctx.fillRect(w/2+5,h/2,w/2,h/2);
+                ctx.beginPath(); ctx.moveTo(w/4, 20); ctx.lineTo(w/4, h-20); ctx.strokeStyle='#7f8c8d'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(3*w/4, 20); ctx.lineTo(3*w/4, h-20); ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.moveTo(w/4 - 60, 40); ctx.lineTo(w/4, h/2); ctx.lineTo(w/4 + 30, h-40); ctx.strokeStyle='#2980b9'; ctx.lineWidth=3; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(3*w/4 - 30, 40); ctx.lineTo(3*w/4, h/2); ctx.lineTo(3*w/4 + 60, h-40); ctx.strokeStyle='#c0392b'; ctx.stroke();
+            },
+            v_crit: (ctx, w, h, time) => {
+                ctx.fillStyle='#d6eaf8'; ctx.fillRect(0,0,w,h/2); ctx.fillStyle='#eaf2f8'; ctx.fillRect(0,h/2,w,h);
+                ctx.beginPath(); ctx.moveTo(w/2, 10); ctx.lineTo(w/2, h-10); ctx.strokeStyle='#7f8c8d'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+                let ang = 20 + (time*10)%25; let rad = ang*Math.PI/180;
+                ctx.beginPath(); ctx.moveTo(w/2 - 80*Math.sin(rad), h/2 + 80*Math.cos(rad)); ctx.lineTo(w/2, h/2); ctx.strokeStyle='#2980b9'; ctx.lineWidth=3; ctx.stroke();
+                let ref = Math.asin(1.5 * Math.sin(rad));
+                ctx.beginPath(); ctx.moveTo(w/2, h/2); ctx.lineTo(w/2 + 80*Math.sin(ref), h/2 - 80*Math.cos(ref)); ctx.strokeStyle='#e74c3c'; ctx.stroke();
+            },
+            v_tir_math: (ctx, w, h, time) => {
+                let sVal = (time*0.2) % 1.5;
+                ctx.fillStyle='#ecf0f1'; ctx.fillRect(w/4, h/2-10, w/2, 20); 
+                ctx.fillStyle = sVal > 1 ? '#c0392b' : '#2ecc71'; ctx.fillRect(w/4, h/2-10, Math.min(sVal*(w/2), w/2), 20);
+                ctx.fillStyle=sVal > 1 ? '#c0392b' : '#2ecc71'; ctx.font="bold 18px Arial"; ctx.textAlign="center"; ctx.fillText(`sin(α₂) = ${sVal.toFixed(2)}`, w/2, h/2 + 40);
+                if(sVal > 1) ctx.fillText("ERROR: TIR", w/2, h/2 + 70); ctx.textAlign="left";
+            },
+            v_tir: (ctx, w, h, time) => {
+                ctx.fillStyle='#d6eaf8'; ctx.fillRect(0,0,w,h/2); ctx.fillStyle='#eaf2f8'; ctx.fillRect(0,h/2,w,h);
+                ctx.beginPath(); ctx.moveTo(w/2, 10); ctx.lineTo(w/2, h-10); ctx.strokeStyle='#7f8c8d'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+                let rad = (30 + 30*Math.sin(time*0.5)) * Math.PI/180;
+                ctx.beginPath(); ctx.moveTo(w/2 - 100*Math.sin(rad), h/2 + 100*Math.cos(rad)); ctx.lineTo(w/2, h/2);
+                if(Math.sin(rad)*1.5 > 1) {
+                    ctx.lineTo(w/2 + 100*Math.sin(rad), h/2 + 100*Math.cos(rad)); ctx.strokeStyle='#c0392b'; ctx.lineWidth=4; ctx.stroke();
+                } else {
+                    let r2 = Math.asin(Math.sin(rad)*1.5); ctx.lineTo(w/2 + 100*Math.sin(r2), h/2 - 100*Math.cos(r2)); ctx.strokeStyle='#2980b9'; ctx.lineWidth=4; ctx.stroke();
+                }
+            },
+            v_diamond: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(w/2, 20); ctx.lineTo(w/2+100, 70); ctx.lineTo(w/2, h-20); ctx.lineTo(w/2-100, 70); ctx.closePath();
+                ctx.fillStyle='rgba(189, 195, 199, 0.2)'; ctx.fill(); ctx.strokeStyle='#7f8c8d'; ctx.lineWidth=2; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(w/2, 20); ctx.lineTo(w/2-20, 70); ctx.lineTo(w/2+50, 120); ctx.lineTo(w/2+80, 75); ctx.lineTo(w/2, 20);
+                ctx.strokeStyle='#f39c12'; ctx.lineWidth=3; ctx.stroke();
+            },
+            v_prism: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(w/2, 20); ctx.lineTo(w/2+100, h-20); ctx.lineTo(w/2-100, h-20); ctx.closePath();
+                ctx.fillStyle='rgba(189, 195, 199, 0.4)'; ctx.fill(); ctx.strokeStyle='#7f8c8d'; ctx.lineWidth=2; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(50, h/2); ctx.lineTo(w/2-50, h/2); ctx.strokeStyle='#333'; ctx.lineWidth=4; ctx.stroke();
+                let sp = 20*Math.sin(time*0.5);
+                ctx.beginPath(); ctx.moveTo(w/2+50, h/2); ctx.lineTo(w-50, h/2-sp); ctx.strokeStyle='#c0392b'; ctx.lineWidth=3; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(w/2+50, h/2); ctx.lineTo(w-50, h/2); ctx.strokeStyle='#2ecc71'; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(w/2+50, h/2); ctx.lineTo(w-50, h/2+sp); ctx.strokeStyle='#8e44ad'; ctx.stroke();
+            },
+            v_fiber_intro: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.arc(w/2, h/2, 80, 0, Math.PI*2); ctx.fillStyle='#2980b9'; ctx.fill();
+                ctx.beginPath(); ctx.arc(w/2, h/2, 40, 0, Math.PI*2); ctx.fillStyle='#a9cce3'; ctx.fill();
+                ctx.fillStyle='#fff'; ctx.font="bold 14px Arial"; ctx.textAlign="center"; ctx.fillText("Cladding", w/2, h/2-50); ctx.fillStyle='#2c3e50'; ctx.fillText("Core", w/2, h/2+5); ctx.textAlign="left";
+            },
+            v_fiber: (ctx, w, h, time) => {
+                ctx.fillStyle='rgba(41, 128, 185, 0.1)'; ctx.fillRect(0, h/2-35, w, 70);
+                ctx.beginPath(); ctx.moveTo(0, h/2-35); ctx.lineTo(w, h/2-35); ctx.moveTo(0, h/2+35); ctx.lineTo(w, h/2+35); ctx.strokeStyle='#2980b9'; ctx.lineWidth=3; ctx.stroke();
+                let fOff = (time*30) % 200;
+                ctx.beginPath(); ctx.moveTo(fOff-200, h/2); let ty=h/2, fd=1;
+                for(let i=fOff-200; i<w; i+=50) { ty+=fd*35; if(ty>h/2+25 || ty<h/2-25) fd*=-1; ctx.lineTo(i, ty); }
+                ctx.strokeStyle='#c0392b'; ctx.lineWidth=3; ctx.stroke();
+            },
+            v_na: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(w/2, h/2-50); ctx.lineTo(w, h/2-50); ctx.moveTo(w/2, h/2+50); ctx.lineTo(w, h/2+50); ctx.strokeStyle='#2980b9'; ctx.lineWidth=3; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(50, h/2-50); ctx.lineTo(w/2, h/2); ctx.lineTo(50, h/2+50); ctx.fillStyle='rgba(243, 156, 18, 0.2)'; ctx.fill();
+            },
+            v_lens_delay: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.ellipse(w/2, h/2, 20, 80, 0, 0, Math.PI*2); ctx.fillStyle='rgba(52, 152, 219, 0.2)'; ctx.fill();
+                let wx = (time*50) % w;
+                if(wx < w/2) { ctx.beginPath(); ctx.moveTo(wx, h/2-80); ctx.lineTo(wx, h/2+80); ctx.strokeStyle='#e74c3c'; ctx.lineWidth=2; ctx.stroke(); }
+                else { ctx.beginPath(); ctx.arc(w/2+150, h/2, 150-(wx-w/2), 2.5, 3.8); ctx.strokeStyle='#e74c3c'; ctx.lineWidth=2; ctx.stroke(); }
+            },
+            v_convex: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.strokeStyle='#bdc3c7'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.ellipse(w/2, h/2, 20, 80, 0, 0, Math.PI*2); ctx.fillStyle='rgba(52, 152, 219, 0.2)'; ctx.fill(); ctx.strokeStyle='#2980b9'; ctx.stroke();
+                let foc = w/2 + 150; ctx.beginPath(); ctx.arc(foc, h/2, 5, 0, Math.PI*2); ctx.fillStyle='#2c3e50'; ctx.fill();
+                [-40, 0, 40].forEach(off => {
+                    ctx.beginPath(); ctx.moveTo(50, h/2+off); ctx.lineTo(w/2, h/2+off); ctx.lineTo(foc, h/2); ctx.lineTo(w-50, h/2 - off*((w-50-w/2)/150));
+                    ctx.strokeStyle='#c0392b'; ctx.lineWidth=2; ctx.stroke();
+                });
+            },
+            v_concave: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.strokeStyle='#bdc3c7'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.moveTo(w/2-20, h/2-80); ctx.lineTo(w/2+20, h/2-80); ctx.quadraticCurveTo(w/2, h/2, w/2+20, h/2+80); ctx.lineTo(w/2-20, h/2+80); ctx.quadraticCurveTo(w/2, h/2, w/2-20, h/2-80);
+                ctx.fillStyle='rgba(52, 152, 219, 0.2)'; ctx.fill(); ctx.strokeStyle='#2980b9'; ctx.stroke();
+                let foc = w/2 - 150; ctx.beginPath(); ctx.arc(foc, h/2, 5, 0, Math.PI*2); ctx.fillStyle='#2c3e50'; ctx.fill();
+                [-40, 40].forEach(off => {
+                    ctx.beginPath(); ctx.moveTo(50, h/2+off); ctx.lineTo(w/2, h/2+off); ctx.strokeStyle='#c0392b'; ctx.lineWidth=2; ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(w/2, h/2+off); ctx.lineTo(w-50, h/2+off + (off/150)*(w/2-50)); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(w/2, h/2+off); ctx.lineTo(foc, h/2); ctx.strokeStyle='#7f8c8d'; ctx.setLineDash([5,5]); ctx.stroke(); ctx.setLineDash([]);
+                });
+            },
+            v_lensmaker: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.arc(w/2-40, h/2, 80, 0, Math.PI*2); ctx.fillStyle='rgba(41, 128, 185, 0.1)'; ctx.fill();
+                ctx.beginPath(); ctx.arc(w/2+40, h/2, 80, 0, Math.PI*2); ctx.fillStyle='rgba(41, 128, 185, 0.1)'; ctx.fill();
+                ctx.fillStyle='#2c3e50'; ctx.font="bold 16px Arial"; ctx.fillText("r1", w/2+50, h/2); ctx.fillText("r2", w/2-60, h/2);
+            },
+            v_numberline: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.strokeStyle='#bdc3c7'; ctx.lineWidth=2; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(w/2, 0); ctx.lineTo(w/2, h); ctx.stroke();
+                ctx.beginPath(); ctx.ellipse(w/2, h/2, 15, 60, 0, 0, Math.PI*2); ctx.fillStyle='rgba(41, 128, 185, 0.3)'; ctx.fill();
+                ctx.fillStyle='rgba(231, 76, 60, 0.1)'; ctx.fillRect(0,0,w/2,h); ctx.fillStyle='rgba(46, 204, 113, 0.1)'; ctx.fillRect(w/2,0,w/2,h);
+                ctx.fillStyle='#c0392b'; ctx.font="bold 16px Arial"; ctx.textAlign="center"; ctx.fillText("-x (Object Distance 'a')", w/4, 40);
+                ctx.fillStyle='#27ae60'; ctx.fillText("+x (Image Distance 'a')", 3*w/4, 40);
+                ctx.beginPath(); ctx.moveTo(100, h/2); ctx.lineTo(100, h/2-40); ctx.strokeStyle='#c0392b'; ctx.lineWidth=4; ctx.stroke();
+                ctx.textAlign="left";
+            },
+            v_imaging: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.strokeStyle='#bdc3c7'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.ellipse(w/2, h/2, 10, 50, 0, 0, Math.PI*2); ctx.fillStyle='rgba(52, 152, 219, 0.2)'; ctx.fill();
+                ctx.beginPath(); ctx.moveTo(150, h/2); ctx.lineTo(150, h/2-40); ctx.strokeStyle='#2c3e50'; ctx.lineWidth=4; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(150, h/2-40); ctx.lineTo(w/2, h/2-40); ctx.lineTo(w-150, h/2+40); ctx.strokeStyle='#e74c3c'; ctx.lineWidth=2; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(w-150, h/2); ctx.lineTo(w-150, h/2+40); ctx.strokeStyle='#c0392b'; ctx.lineWidth=4; ctx.stroke();
+            },
+            v_mag: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.strokeStyle='#bdc3c7'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.ellipse(w/2, h/2, 10, 50, 0, 0, Math.PI*2); ctx.fillStyle='rgba(52, 152, 219, 0.2)'; ctx.fill();
+                let ox = w/2 - 100 + 50*Math.sin(time*0.5); let oy = h/2 - 40;
+                ctx.beginPath(); ctx.moveTo(ox, h/2); ctx.lineTo(ox, oy); ctx.strokeStyle='#2c3e50'; ctx.lineWidth=4; ctx.stroke();
+                let ix = w/2 + (w/2 - ox); let iy = h/2 + 40 * ((w/2-ox)/100);
+                ctx.beginPath(); ctx.moveTo(ix, h/2); ctx.lineTo(ix, iy); ctx.strokeStyle='#c0392b'; ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ix, iy); ctx.strokeStyle='#7f8c8d'; ctx.lineWidth=1; ctx.stroke();
+            },
+            v_aberration: (ctx, w, h, time) => {
+                ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.strokeStyle='#bdc3c7'; ctx.setLineDash([5,5]); ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.ellipse(w/2, h/2, 30, 80, 0, 0, Math.PI*2); ctx.fillStyle='rgba(52, 152, 219, 0.2)'; ctx.fill(); ctx.strokeStyle='#2980b9'; ctx.stroke();
+                [-20, 20].forEach(off => { ctx.beginPath(); ctx.moveTo(50, h/2+off); ctx.lineTo(w/2, h/2+off); ctx.lineTo(w/2+150, h/2); ctx.lineTo(w-50, h/2-off/2); ctx.strokeStyle='#2ecc71'; ctx.lineWidth=2; ctx.stroke(); });
+                [-60, 60].forEach(off => { ctx.beginPath(); ctx.moveTo(50, h/2+off); ctx.lineTo(w/2, h/2+off); ctx.lineTo(w/2+100, h/2); ctx.lineTo(w-50, h/2-off*1.5); ctx.strokeStyle='#e74c3c'; ctx.lineWidth=2; ctx.stroke(); });
+            }
+        };
+
+        // ============================================================================
+        // SECTION 3: APP INITIALIZATION & LOGIC
+        // Builds the DOM from the data, handles navigation, and runs the render loop.
+        // ============================================================================
+        
+        const container = document.getElementById('app-container');
+        
+        // 1. Build DOM
+        SLIDES_DATA.forEach((slideData, index) => {
+            const slideEl = document.createElement('div');
+            slideEl.className = 'slide';
+            if (index === 0) slideEl.classList.add('active');
+
+            if (slideData.type === 'title') {
+                slideEl.innerHTML = slideData.content;
+            } 
+            else if (slideData.type === 'concept') {
+                let html = `<span class="badge">${slideData.badge}</span><h2>${slideData.title}</h2><div class="content">${slideData.content}</div>`;
+                if (slideData.vis) html += `<div class="canvas-container"><canvas data-vis="${slideData.vis}"></canvas></div>`;
+                slideEl.innerHTML = html;
+            } 
+            else if (slideData.type === 'practice') {
+                slideEl.innerHTML = `
+                    <span class="badge prac-badge">${slideData.badge}</span><h2>${slideData.title}</h2>
+                    <div class="question">${slideData.question}</div>
+                    <div class="btn-group">
+                        <button class="btn-hint" onclick="toggleVis(this,'hint')">Show Hint</button>
+                        <button class="btn-solve" onclick="toggleVis(this,'solution')">Reveal Solution</button>
+                    </div>
+                    <div class="hint-section">${slideData.hint}</div>
+                    <div class="solution-section">${slideData.solution}</div>`;
+            }
+            container.appendChild(slideEl);
+        });
+
+        // Append Footer
+        const footer = document.createElement('div');
+        footer.className = 'footer';
+        footer.innerHTML = `<span class="nav-instruction">&larr; Previous | Next &rarr;</span><span id="slide-counter"></span>`;
+        container.appendChild(footer);
+
+        // 2. Navigation State
+        let currentSlideIndex = parseInt(localStorage.getItem('vanessa_optics_slide')) || 0;
+        const slides = document.querySelectorAll('.slide');
+        const counter = document.getElementById('slide-counter');
+
+        if(currentSlideIndex >= slides.length || currentSlideIndex < 0) currentSlideIndex = 0;
+
+        function updateSlideView() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlideIndex) slide.classList.add('active');
+                
+                // Hide hints/solutions on change
+                const hints = slide.querySelectorAll('.hint-section, .solution-section');
+                const btns = slide.querySelectorAll('.btn-hint, .btn-solve');
+                hints.forEach(h => h.classList.remove('visible'));
+                btns.forEach(b => {
+                    if(b.classList.contains('btn-hint')) b.textContent = "Show Hint";
+                    if(b.classList.contains('btn-solve')) b.textContent = "Reveal Solution";
+                });
+            });
+            counter.textContent = `${currentSlideIndex + 1} / ${slides.length}`;
+            localStorage.setItem('vanessa_optics_slide', currentSlideIndex);
+            if (window.MathJax && window.MathJax.typesetPromise) { MathJax.typesetPromise(); }
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex >= slides.length) currentSlideIndex = slides.length - 1; 
+            else if (currentSlideIndex < 0) currentSlideIndex = 0; 
+            updateSlideView();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); changeSlide(1); }
+            if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); changeSlide(-1); }
+        });
+
+        window.toggleVis = function(btn, type) {
+            const targetClass = type === 'hint' ? '.hint-section' : '.solution-section';
+            const target = btn.parentElement.parentElement.querySelector(targetClass);
+            if (target.classList.contains('visible')) {
+                target.classList.remove('visible');
+                btn.textContent = type === 'hint' ? "Show Hint" : "Reveal Solution";
+            } else {
+                target.classList.add('visible');
+                btn.textContent = type === 'hint' ? "Hide Hint" : "Hide Solution";
+            }
+        };
+        
+        updateSlideView();
+
+        // 3. Smart Canvas Animation Engine
+        let time = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.05;
+
+            const activeSlide = document.querySelector('.slide.active');
+            if (!activeSlide) return;
+
+            const canvas = activeSlide.querySelector('canvas');
+            if (!canvas) return; 
+
+            // High DPI Scaling
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            
+            // Only resize if dimensions changed to avoid flickering
+            if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+            }
+
+            const ctx = canvas.getContext('2d');
+            ctx.save();
+            ctx.scale(dpr, dpr);
+
+            const w = rect.width;
+            const h = rect.height;
+            const visId = canvas.getAttribute('data-vis');
+
+            if(WIDGETS[visId]) {
+                WIDGETS[visId](ctx, w, h, time);
+            }
+
+            ctx.restore();
+        }
+        
+        animate();
+    </script>
+</body>
+</html>

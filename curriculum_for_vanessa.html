@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>10-Week Academic Curriculum - Vanessa Williams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f4f7f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            
+            /* Physics Theme - Sapphire */
+            --physics-primary: #2563eb;
+            --physics-light: #eff6ff;
+            
+            /* Circuits Theme - Emerald */
+            --circuits-primary: #059669;
+            --circuits-light: #ecfdf5;
+            
+            /* Header Gradient */
+            --header-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Base & Reset */
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem 1rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .hero-header {
+            background: var(--header-grad);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .hero-header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-header p {
+            color: #cbd5e1;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            margin: 0;
+        }
+
+        /* Program Highlights */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1.25rem;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .highlight-card span {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-card strong {
+            font-size: 1.15rem;
+        }
+
+        /* Course Sections */
+        .course-section {
+            margin-bottom: 4rem;
+        }
+
+        .course-title {
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-title h2 {
+            margin: 0;
+            font-size: clamp(1.4rem, 3vw, 1.75rem);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .course-title p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Weekly Card Layout */
+        .curriculum-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .week-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .week-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .week-header {
+            background: #f8fafc;
+            padding: 0.85rem 1.25rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .week-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .session-block {
+            padding: 1.25rem;
+            position: relative;
+        }
+
+        /* Physics Styling */
+        .session-block.physics {
+            border-right: 1px solid #e2e8f0;
+            background: linear-gradient(135deg, var(--physics-light) 0%, transparent 60%);
+        }
+        .session-block.physics::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0; width: 4px;
+            background-color: var(--physics-primary);
+        }
+
+        /* Circuits Styling */
+        .session-block.circuits {
+            background: linear-gradient(135deg, var(--circuits-light) 0%, transparent 60%);
+        }
+        .session-block.circuits::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0; width: 4px;
+            background-color: var(--circuits-primary);
+        }
+
+        .date-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .subject-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        
+        .subject-tag.physics { background: var(--physics-primary); color: white; }
+        .subject-tag.circuits { background: var(--circuits-primary); color: white; }
+
+        .module-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin: 0 0 0.25rem 0;
+            color: var(--text-main);
+        }
+
+        .module-desc {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .break-row {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.85em;
+            text-align: center;
+            color: #7f8c8d;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        /* =========================================
+           MOBILE RESPONSIVENESS (PHONES & TABLETS)
+           ========================================= */
+        @media (max-width: 768px) {
+            body { padding: 1rem 0.5rem; }
+            
+            .hero-header { padding: 2.5rem 1.5rem; border-radius: 12px; }
+            .highlights { gap: 0.75rem; margin-top: 2rem; }
+            .highlight-card { padding: 1rem; }
+            
+            .week-body { grid-template-columns: 1fr; }
+            .session-block.physics { 
+                border-right: none; 
+                border-bottom: 1px solid #e2e8f0; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <header class="hero-header">
+        <h1>Academic Curriculum</h1>
+        <p>A Comprehensive Dual-Track Online Tutorial Program</p>
+        
+        <div class="highlights">
+            <div class="highlight-card">
+                <span>Start Date</span>
+                <strong>April 9, 2026</strong>
+            </div>
+            <div class="highlight-card">
+                <span>Schedule</span>
+                <strong>Thursdays & Saturdays</strong>
+            </div>
+            <div class="highlight-card">
+                <span>Format</span>
+                <strong>2 Hours / Session</strong>
+            </div>
+        </div>
+    </header>
+
+    <section class="course-section">
+        <div class="course-title">
+            <h2>10-Week Integrated Schedule</h2>
+            <p>A seamless, week-by-week timeline combining Physics and Circuit Analysis.</p>
+        </div>
+        
+        <div class="curriculum-list">
+            
+            <div class="week-container">
+                <div class="week-header">Week 01</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, Apr 09 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Optics B.1 & B.2: Fundamentals</h3>
+                        <p class="module-desc">Light as an electromagnetic wave, introduction to geometric optics, and Fermat's principle of least time.</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, Apr 11 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Fundamentals of Charge</h3>
+                        <p class="module-desc">Electric charge properties, E-fields, and the nature of current.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-container">
+                <div class="week-header">Week 02</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, Apr 16 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Optics B.2: Refraction & Reflection</h3>
+                        <p class="module-desc">Refractive index, numerical aperture, and principles of total reflection.</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, Apr 18 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Voltage & Electric Work</h3>
+                        <p class="module-desc">Electric potential, work done in circuits, and power consumption.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-container">
+                <div class="week-header">Week 03</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, Apr 23 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Optics B.2: Optical Devices</h3>
+                        <p class="module-desc">Optical waveguides and the physics of optical lenses.</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, Apr 25 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Two-Poles & Ideal Sources</h3>
+                        <p class="module-desc">Identifying passive/active elements; ideal voltage and current sources.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-container">
+                <div class="week-header">Week 04</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, Apr 30 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Mechanics C.1: Kinetics</h3>
+                        <p class="module-desc">Velocity, acceleration (including 3D), special types of motion, and additive overlay of motion.</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, May 02 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Resistor Networks</h3>
+                        <p class="module-desc">Series/Parallel interconnections and calculating equivalent resistance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="break-row">Academic Break — Week of May 07 to May 13</div>
+
+            <div class="week-container">
+                <div class="week-header">Week 05</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, May 14 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Mechanics C.2: Dynamics (Part 1)</h3>
+                        <p class="module-desc">Newton's laws, rotational motion, weight force, and spring force.</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, May 16 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Division Rules & Linear Sources</h3>
+                        <p class="module-desc">Voltage and current division rules; modeling non-ideal sources.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-container">
+                <div class="week-header">Week 06</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, May 21 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Mechanics C.2: Dynamics (Part 2)</h3>
+                        <p class="module-desc">Elasticity modulus, distension and strain, friction force, and force of inertia (Why doesn't the moon fall?).</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, May 23 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Mesh & Node Rules</h3>
+                        <p class="module-desc">Formal application of Kirchhoff's Laws (KVL and KCL) in multi-loop circuits.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-container">
+                <div class="week-header">Week 07</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, May 28 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Conservation D.1 - D.4: Work & Energy</h3>
+                        <p class="module-desc">Lifting/spring/centrifugal work, potential and kinetic energy, conservation of energy (free fall), and power/output.</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, May 30 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Node Potential Method</h3>
+                        <p class="module-desc">Systematic solving of complex networks using nodal analysis.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-container">
+                <div class="week-header">Week 08</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, Jun 04 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Conservation D.5 & D.6: Momentum & Collisions</h3>
+                        <p class="module-desc">Definition/conservation of momentum, rotational momentum, central elastic/inelastic collisions, and applications.</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, Jun 06 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Principle of Superposition</h3>
+                        <p class="module-desc">Analyzing linear circuits with multiple independent sources.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="break-row">Academic Break — Week of Jun 11 to Jun 17</div>
+
+            <div class="week-container">
+                <div class="week-header">Week 09</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, Jun 18 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Oscillations</h3>
+                        <p class="module-desc">Simple Harmonic Motion (SHM), pendulums, and restorative forces.</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, Jun 20 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Two/Four Pole Networks</h3>
+                        <p class="module-desc">Thevenin/Norton equivalents and introduction to two-port parameters.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-container">
+                <div class="week-header">Week 10</div>
+                <div class="week-body">
+                    <div class="session-block physics">
+                        <div class="date-label">Thu, Jun 25 <span class="subject-tag physics">Physics</span></div>
+                        <h3 class="module-title">Waves</h3>
+                        <p class="module-desc">Fundamentals of mechanical waves, wave speed, sound superposition, resonance, and the Doppler effect.</p>
+                    </div>
+                    <div class="session-block circuits">
+                        <div class="date-label">Sat, Jun 27 <span class="subject-tag circuits">Circuits</span></div>
+                        <h3 class="module-title">Operational Amplifiers</h3>
+                        <p class="module-desc">Ideal Op-Amp characteristics and basic inverting/non-inverting configurations.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="footer">
+        <p>Online Tutorial Curriculum for Vanessa Williams &copy; 2026 | Prepared by Engr. Stanley Ugwuoti</p>
+    </div>
+
+</div>
+
+</body>
+</html>

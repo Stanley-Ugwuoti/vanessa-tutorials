@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanessa's Physics Tutorials - Full Curriculum</title>
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #5dade2; 
+            --secondary: #e74c3c;
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --container-bg: #1e1e1e;
+            --tag-bg: #2a2a2a;
+            --tag-text: #b0b0b0;
+            --solution-bg: #2c1e1e;
+            --border-color: #444;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+        .header { text-align: center; margin-bottom: 20px; }
+        .slideshow-container {
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            max-width: 850px;
+            width: 100%;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide { display: none; flex-grow: 1; }
+        .slide.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+        .exam-tag {
+            display: inline-block; background: var(--tag-bg); color: var(--tag-text);
+            padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; margin-bottom: 10px;
+        }
+        .module-tag {
+            display: inline-block; background: var(--primary); color: #121212;
+            padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; margin-bottom: 10px; margin-right: 10px;
+        }
+        h2 { color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; margin-top: 0; }
+        .question { font-size: 1.15rem; line-height: 1.6; margin-bottom: 25px; }
+        .solution-section {
+            display: none; background: var(--solution-bg); border-left: 5px solid var(--secondary);
+            padding: 20px; margin-top: 20px; border-radius: 4px;
+        }
+        .solution-section.visible { display: block; animation: slideDown 0.3s ease-in-out; }
+        button {
+            background-color: var(--primary); color: #121212; border: none; padding: 10px 20px;
+            font-size: 1rem; border-radius: 6px; cursor: pointer; transition: background 0.3s; font-weight: bold;
+        }
+        button:hover { opacity: 0.8; }
+        .btn-reveal { background-color: var(--secondary); color: white; align-self: flex-start; }
+        .controls { display: flex; justify-content: space-between; margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 20px; }
+        .step { margin-bottom: 15px; }
+        .step-title { font-weight: bold; color: var(--primary); text-decoration: underline; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Vanessa's Physics Lecture Slides</h1>
+        <p>Interactive Problem Walkthroughs</p>
+    </div>
+
+    <div class="slideshow-container">
+
+        <div class="slide active">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">WS 2021-22</span>
+            <h2>Problem 8: Diverging Lens Optics</h2>
+            <div class="question">
+                A thin diverging lens spreads out parallel rays as if they came from a point 20.0 cm away from the center. You want to use this lens to form an erect virtual image that is 1/3 the height of the object.<br><br>
+                a) Where should the object be placed ($a$)?<br>
+                b) What is the image distance ($a'$)?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Focal length $f' = -20$ cm (diverging).<br>
+                    2. Magnification $\beta' = \frac{a'}{a} = \frac{1}{3} \implies a' = \frac{1}{3}a$<br>
+                    3. Imaging equation: $$\frac{1}{f'} = \frac{1}{a'} - \frac{1}{a}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$\frac{1}{f'} = \frac{3}{a} - \frac{1}{a} = \frac{2}{a} \implies a = 2f'$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $a = 2 \cdot (-20) =$ <strong>-40 cm</strong> (Object placed 40 cm in front of lens)<br>
+                    b) $a' = \frac{-40}{3} \approx$ <strong>-13.3 cm</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">WS 2022-23</span>
+            <h2>Problem 16: Diverging Lens Optics 2</h2>
+            <div class="question">
+                You have a diverging lens with a focal length of $f' = -25$ cm. Where must a small insect be located in front of the lens to create a virtual image at a distance of 20 cm in front of the lens?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Virtual image in front means $a' = -20$ cm.<br>
+                    $$\frac{1}{f'} = \frac{1}{a'} - \frac{1}{a}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$\frac{1}{a} = \frac{1}{a'} - \frac{1}{f'}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $$\frac{1}{a} = \frac{1}{-20} - \frac{1}{-25} = -0.05 + 0.04 = -0.01 \text{ cm}^{-1}$$<br>
+                    $a = -100$ cm $\implies$ <strong>1 m (in front of lens)</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">WS 2022-23</span>
+            <h2>Problem 18: Bessel Method (Optics)</h2>
+            <div class="question">
+                Enola applies the Bessel method to an unknown diverging lens. Distance between object and screen (image) is 150 cm, required displacement of the lens system is 133.3 cm. The second lens used has a focal length of 50 mm, the gap between the two lenses is 1.2 mm. What is the focal length of Enola's mysterious lens?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Find total focal length $f_{tot}$ using Bessel equation: $$f_{tot} = \frac{e^2 - d^2}{4e}$$ (where $e = 1.5$ m, $d = 1.333$ m).<br>
+                    2. Use combined lens formula: $$\frac{1}{f_{tot}} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{\text{gap}}{f_1 f_2}$$ to solve for the unknown $f_1$.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $$f_{tot} = \frac{1.5^2 - 1.333^2}{4 \cdot 1.5} \approx 0.07885 \text{ m} = 78.85 \text{ mm}$$<br>
+                    $$\frac{1}{78.85} = \frac{1}{f_1} + \frac{1}{50} - \frac{1.2}{50 \cdot f_1}$$<br>
+                    Solving for $f_1$ gives: $f_1 =$ <strong>-133 mm</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">WS 2023-24</span>
+            <h2>Problem 7: Combined Lenses</h2>
+            <div class="question">
+                An optical system consists of two different lenses in contact. The first lens has a focal length of 10 cm and the second has a focal length of 20 cm. Determine the overall focal length of the combined system. Is it converging or diverging?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    For thin lenses in contact, refractive powers add up: $$\frac{1}{f_{tot}} = \frac{1}{f_1} + \frac{1}{f_2}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$f_{tot} = \frac{f_1 \cdot f_2}{f_1 + f_2}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $$f_{tot} = \frac{10 \cdot 20}{10 + 20} = \frac{200}{30} \approx 6.67$$<br>
+                    Result is <strong>6.67 cm (or 66.7 mm)</strong>.<br>
+                    Since $f_{tot}$ is positive, it behaves as a <strong>converging lens</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">SS 2023</span>
+            <h2>Problem 7: Brewster's Angle & Total Reflection</h2>
+            <div class="question">
+                A beam of light shines at an angle of 58° to the plane of incidence (perpendicular) onto the boundary surface of a transparent substance from air. The reflected and refracted rays are perpendicular to each other.<br>
+                a) Determine the refractive index of the transparent substance.<br>
+                b) What is the critical angle of total internal reflection?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) When reflected and refracted rays are perpendicular, the incident angle is Brewster's angle: $\tan(\alpha) = \frac{n_2}{n_1}$ (with $n_1 = 1$ for air).<br>
+                    b) Critical angle equation: $\sin(\alpha_c) = \frac{n_1}{n_2}$.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $n_2 = \tan(58^\circ) \approx$ <strong>1.60</strong><br>
+                    b) $\alpha_c = \arcsin\left(\frac{1}{1.60}\right) \approx$ <strong>38.7°</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">SS 2019</span>
+            <h2>Problem 8: Refractive Index & Total Reflection</h2>
+            <div class="question">
+                A ray of light falls from air at an angle of 58° onto the interface with a transparent substance. The reflected and refracted rays are perpendicular to each other.<br>
+                a) Determine the refractive index of the transparent substance.<br>
+                b) What is the critical angle of total reflection?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> This is identical to SS23 Problem 7.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) Brewster's Angle: $n = \tan(58^\circ) \approx$ <strong>1.60</strong><br>
+                    b) Critical Angle: $\alpha_c = \arcsin\left(\frac{1}{1.60}\right) \approx$ <strong>38.7°</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">SS 2020</span>
+            <h2>Problem 9: Optics Refraction</h2>
+            <div class="question">
+                A ray of light falls from air at an angle of 56° onto a transparent substance. Reflected and refracted rays are perpendicular.<br>
+                a) Determine the refractive index.<br>
+                b) What is the critical angle?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) Brewster's equation: $n = \tan(56^\circ) \approx$ <strong>1.48</strong><br>
+                    b) Critical angle: $\alpha_c = \arcsin\left(\frac{1}{1.48}\right) \approx$ <strong>42.5°</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">WS 2019/20</span>
+            <h2>Problem 8: Magnifying Glass</h2>
+            <div class="question">
+                A 12 mm high arrow is viewed through a magnifying glass with a focal length of 35 mm. An upright, three-fold magnified virtual image is seen. Calculate the object distance.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Magnifying glasses are converging lenses ($f' > 0$).<br>
+                    2. Upright virtual image means magnification $\beta' = +3$. Since $\beta' = \frac{a'}{a}$, we get $a' = 3a$.<br>
+                    3. Imaging equation: $$\frac{1}{f'} = \frac{1}{a'} - \frac{1}{a}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$\frac{1}{f'} = \frac{1}{3a} - \frac{1}{a} = \frac{1}{3a} - \frac{3}{3a} = \frac{-2}{3a}$$<br>
+                    $$a = -\frac{2}{3} f'$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $a = -\frac{2}{3} (35) \approx$ <strong>-23.33 mm</strong> (The object is placed 23.33 mm in front of the lens).
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">WS 2019/20</span>
+            <h2>Problem 9: Specific Charge & Bessel Method</h2>
+            <div class="question">
+                a) Derive the formula for calculating the electron mass from energy considerations and force balances in a magnetic field.<br>
+                b) Enola's mysterious lens via Bessel method (Distance 150 cm, displacement 133.3 cm, second lens 50 mm, gap 1.2 mm).
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz & Calculation:</span><br>
+                    a) Acceleration by voltage $U$: $$eU = \frac{1}{2}m v^2$$<br>
+                    Circular path in B-field (Lorentz force = Centripetal force): $$e \cdot v \cdot B = m \frac{v^2}{r} \implies v = \frac{e \cdot B \cdot r}{m}$$<br>
+                    Substitute $v$ into energy equation: $$eU = \frac{1}{2}m \left(\frac{eBr}{m}\right)^2 \implies m = \frac{e B^2 r^2}{2U}$$<br><br>
+                    b) This is identical to WS 2022-23 Problem 18. The unknown lens has $f_1 =$ <strong>-133 mm</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 1: Optics</span><span class="exam-tag">WS 2020-21</span>
+            <h2>Problem 8: Optical Fiber Derivation</h2>
+            <div class="question">
+                Prove that the standard Numerical Aperture equation ($NA = \sin\theta_{max} = \sqrt{n_{core}^2 - n_{clad}^2}$) applies to the maximum entrance angle for an optical fiber with step index fiber.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Derivation Steps:</span><br>
+                    1. <strong>Snell's Law at Entrance:</strong> $$n_0 \sin\theta_{max} = n_{core} \sin\theta_r$$<br>
+                    2. <strong>Total Internal Reflection at Boundary:</strong> The critical angle inside is $$\sin\alpha_c = \frac{n_{clad}}{n_{core}}$$
+                    3. <strong>Geometric relationship:</strong> The refracted angle and the boundary angle form a right triangle: $$\theta_r + \alpha_c = 90^\circ \implies \sin\theta_r = \cos\alpha_c$$
+                    4. <strong>Trigonometric identity:</strong> $$\cos\alpha_c = \sqrt{1 - \sin^2\alpha_c} = \sqrt{1 - \left(\frac{n_{clad}}{n_{core}}\right)^2}$$
+                    5. <strong>Substitute back into Snell's Law:</strong><br>
+                    $$n_0 \sin\theta_{max} = n_{core} \sqrt{1 - \frac{n_{clad}^2}{n_{core}^2}} = \sqrt{n_{core}^2 \left(1 - \frac{n_{clad}^2}{n_{core}^2}\right)}$$<br>
+                    $$n_0 \sin\theta_{max} = \sqrt{n_{core}^2 - n_{clad}^2}$$ (Q.E.D)
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2021-22</span>
+            <h2>Problem 1: Projectile Motion</h2>
+            <div class="question">
+                Bruce is standing on the rooftop terrace of a building. He throws a ball horizontally at a velocity of 22.2 m/s. The ball is touching the ground at a distance of 36.0 m away from the building. How high is the building?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span> Horizontal projectile motion. Time of flight is determined by horizontal distance and velocity. Height is determined by free fall over that time.<br>
+                    $$x = v_0 \cdot t \implies t = \frac{x}{v_0}$$<br>
+                    $$H = \frac{1}{2} g t^2$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$H = \frac{1}{2} g \left(\frac{x}{v_0}\right)^2$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $t = \frac{36.0}{22.2} \approx 1.62$ s<br>
+                    $H = 0.5 \cdot 9.81 \cdot (1.62)^2 \approx$ <strong>12.9 m</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2021-22</span>
+            <h2>Problem 2: Circular Motion (Artificial Gravity)</h2>
+            <div class="question">
+                A space station consists of a circular tube that is rotating around its center. The diameter of the tube structure is 1.1 km. <br><br>
+                a) How large must the period interval $T$ be to generate an effect on a person that is identical to gravity on the earth's surface (1g)?<br>
+                b) How large is the force that presses the person ($m = 80$ kg) against the outside of the tube?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Radial acceleration $a_r = \omega^2 r = g$, where $\omega = \frac{2\pi}{T}$.<br>
+                    b) The force is the centripetal force provided by the normal force, simulating weight: $F = m \cdot a_r = m \cdot g$.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$g = \left(\frac{2\pi}{T}\right)^2 \frac{D}{2} \implies T = 2\pi \sqrt{\frac{D}{2g}}$$
+                    b) $$F = m \cdot g$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $T = 2\pi \sqrt{\frac{1100}{2 \cdot 9.81}} \approx$ <strong>47 s</strong><br>
+                    b) $F = 80 \cdot 9.81 = 784.8 \text{ N} \approx$ <strong>790 N</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2021-22</span>
+            <h2>Problem 3: Incline with Friction</h2>
+            <div class="question">
+                A block is placed on a tilted plane ($\theta = 22^\circ$) that exhibits a sliding friction coefficient of $\mu = 0.17$.<br><br>
+                a) Determine the acceleration of the block when it is sliding down the tilted plane.<br>
+                b) What is the velocity of the block when it reaches the end of the plane? Assume total distance is 9.3 m and it starts from rest.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Balance of forces: $$F_{net} = F_{slide} - F_{friction} \implies m a = m g \sin\theta - \mu m g \cos\theta$$
+                    b) Kinematics: $$v^2 = v_0^2 + 2ax$$ (with $v_0 = 0$)
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$a = g(\sin\theta - \mu\cos\theta)$$
+                    b) $$v = \sqrt{2ax}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $a = 9.81(\sin 22^\circ - 0.17\cos 22^\circ) \approx$ <strong>2.13 m/s²</strong><br>
+                    b) $v = \sqrt{2 \cdot 2.13 \cdot 9.3} \approx$ <strong>6.3 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2022-23</span>
+            <h2>Problem 11: Centrifuge Kinematics</h2>
+            <div class="question">
+                An astronaut sits in a centrifuge ($r = 5$ m). Starting from rest, it accelerates uniformly so that after 8 revolutions the radial acceleration is $a_r = 10g$ ($g = 9.81$ m/s²).<br><br>
+                How large must the angular acceleration $\alpha$ be?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Target $\omega$: $$a_r = \omega^2 r \implies \omega = \sqrt{\frac{10g}{r}}$$
+                    2. Kinematics: $$\omega^2 = \omega_0^2 + 2\alpha\phi$$
+                    Here, $\omega_0 = 0$ and $\phi = 8 \cdot 2\pi = 16\pi$.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$\frac{10g}{r} = 2\alpha(16\pi) \implies \alpha = \frac{10g}{32\pi r}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $\alpha = \frac{10 \cdot 9.81}{32\pi \cdot 5} \approx$ <strong>0.195 rad/s²</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2022-23</span>
+            <h2>Problem 12: Incline with Constant Force Friction</h2>
+            <div class="question">
+                A box ($m = 12$ kg) is released from the top of an incline ($x = 5$ m, $\alpha = 40^\circ$). A 60 N friction force impedes the motion.<br><br>
+                a) What will be the acceleration of the box?<br>
+                b) How long will it take to reach the bottom?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) $$F_{net} = mg\sin\alpha - F_{friction} \implies ma = mg\sin\alpha - 60$$
+                    b) Kinematics: $$x = \frac{1}{2}at^2 \implies t = \sqrt{\frac{2x}{a}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$a = g\sin\alpha - \frac{F_{friction}}{m}$$
+                    b) $$t = \sqrt{\frac{2x}{a}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $a = 9.81 \cdot \sin(40^\circ) - \frac{60}{12} = 6.31 - 5 =$ <strong>1.31 m/s²</strong><br>
+                    b) $t = \sqrt{\frac{2 \cdot 5}{1.31}} = \sqrt{7.63} \approx$ <strong>2.77 s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2023-24</span>
+            <h2>Problem 1: Satellite Orbit</h2>
+            <div class="question">
+                At what height above the equator is a synchronous (geostationary) satellite positioned?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Equate gravitational force to centripetal force for a circular orbit. <br>
+                    $$F_G = F_{CP} \implies \gamma \frac{M_E \cdot m}{r^2} = m \cdot \omega^2 \cdot r$$<br>
+                    With $\omega = \frac{2\pi}{T}$, and knowing $h = r - R_E$.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$r = \sqrt[3]{\frac{\gamma \cdot M_E \cdot T^2}{4\pi^2}}$$
+                    $$h = \sqrt[3]{\frac{\gamma \cdot M_E \cdot T^2}{4\pi^2}} - R_E$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    Constants: $T = 86400$ s, $M_E = 6 \cdot 10^{24}$ kg, $R_E = 6.4 \cdot 10^6$ m, $\gamma = 6.67 \cdot 10^{-11} \text{ m}^3/(\text{kg}\cdot\text{s}^2)$<br>
+                    $r = \sqrt[3]{\frac{6.67 \cdot 10^{-11} \cdot 6 \cdot 10^{24} \cdot (86400)^2}{4\pi^2}} \approx 42.3 \cdot 10^6$ m<br>
+                    $h = 42.3 \cdot 10^6 - 6.4 \cdot 10^6 =$ <strong>$3.59 \cdot 10^7$ m</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2023-24</span>
+            <h2>Problem 2: Penguin Trajectory</h2>
+            <div class="question">
+                The penguin species Karnudytes Patagonicus disposes of its excrement with immense pressure ($p = 80$ kPa). At what speed $v_0$ does the penguin "shoot" the feces out if it normally flies $d = 60$ cm?<br>
+                Assumptions: $h = 40$ cm, $\theta = 30^\circ$, $g = 9.81$ m/s². (Density and viscosity data are provided but not needed for the kinematic trajectory).
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Standard angular projectile motion from a height $h$. Set $y(t) = 0$ when $x(t) = d$.<br>
+                    $$x(t) = v_0 \cos\theta \cdot t \implies t = \frac{d}{v_0 \cos\theta}$$
+                    $$y(t) = h + v_0 \sin\theta \cdot t - \frac{1}{2} g t^2 = 0$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    Substitute $t$ into $y(t)$:<br>
+                    $$h + d \tan\theta - \frac{g d^2}{2 v_0^2 \cos^2\theta} = 0$$
+                    $$v_0 = \sqrt{\frac{g d^2}{2 \cos^2\theta (h + d \tan\theta)}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $v_0 = \sqrt{\frac{9.81 \cdot 0.6^2}{2 \cos^2(30^\circ) (0.4 + 0.6 \tan 30^\circ)}} = \sqrt{\frac{3.5316}{1.5 (0.4 + 0.346)}} \approx$ <strong>1.776 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2023-24</span>
+            <h2>Problem 3: Sliding Soap</h2>
+            <div class="question">
+                A wet bar of soap slides down a 9 m long inclined plane with an angle of inclination of 8°. How long does it take to reach the end if the coefficient of sliding friction is $\mu_{sl} = 0.06$? What velocity does the soap reach?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Forces: $$F_{net} = mg\sin\theta - \mu_{sl}mg\cos\theta = ma$$
+                    2. Kinematics: $$s = \frac{1}{2}at^2 \quad \text{and} \quad v = at$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$a = g(\sin\theta - \mu_{sl}\cos\theta)$$
+                    $$t = \sqrt{\frac{2s}{a}} \quad \text{and} \quad v = \sqrt{2as}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $a = 9.81(\sin 8^\circ - 0.06\cos 8^\circ) = 9.81(0.139 - 0.059) \approx 0.782$ m/s²<br>
+                    $t = \sqrt{\frac{2 \cdot 9}{0.782}} \approx$ <strong>4.8 s</strong><br>
+                    $v = 0.782 \cdot 4.8 \approx$ <strong>3.75 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2023-24</span>
+            <h2>Problem 5: Shear Stress on a Bolt</h2>
+            <div class="question">
+                A round bolt made of cast iron can withstand a shear force of 3200 N. Calculate the required minimum diameter of the bolt, taking into account a safety factor of 6 and a shear strength of $\tau_{gr} = 170$ MPa.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Permissible shear stress $\tau_{allow} = \frac{\tau_{gr}}{S}$.<br>
+                    Shear stress formula: $$\tau_{allow} = \frac{F}{A} = \frac{F}{\pi d^2 / 4}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$d = \sqrt{\frac{4 \cdot F \cdot S}{\pi \cdot \tau_{gr}}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $d = \sqrt{\frac{4 \cdot 3200 \cdot 6}{\pi \cdot 170 \cdot 10^6}} = \sqrt{1.438 \cdot 10^{-4}} =$ <strong>0.012 m</strong> (or 12 mm)
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">SS 2023</span>
+            <h2>Problem 1: Sliding Soap II</h2>
+            <div class="question">
+                A wet bar of soap slides down a 9.0 m long inclined plane with an angle of inclination of 8°.<br>
+                a) How long does it take if the sliding friction coefficient $\mu_{sl} = 0.06$?<br>
+                b) What velocity is reached at the end?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> This is identical to WS 2023-24 Problem 3.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$a = g(\sin\theta - \mu_{sl}\cos\theta)$$
+                    $$t = \sqrt{\frac{2s}{a}} \quad \text{and} \quad v = a \cdot t$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $a = 0.782$ m/s²<br>
+                    $t =$ <strong>4.8 s</strong><br>
+                    $v =$ <strong>3.75 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">SS 2023</span>
+            <h2>Problem 2: Train Cornering</h2>
+            <div class="question">
+                An ICE train travels at a constant speed through a curve with a radius of $R = 275$ m. A pendulum hanging from the ceiling in the train is deflected by an angle of 17.5° at the curve. What is the velocity of the train?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    The pendulum string's tension provides both vertical equilibrium (against gravity) and horizontal centripetal force.<br>
+                    $$F_y = F_S \cos\theta - mg = 0$$
+                    $$F_x = F_S \sin\theta = F_{CP} = m\frac{v^2}{R}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    Divide equations: $$\tan\theta = \frac{v^2}{R \cdot g} \implies v = \sqrt{R \cdot g \cdot \tan\theta}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $v = \sqrt{275 \cdot 9.81 \cdot \tan(17.5^\circ)} \approx \sqrt{850} =$ <strong>29.17 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">SS 2023</span>
+            <h2>Problem 3: Penguin Trajectory II</h2>
+            <div class="question">
+                Scientists calculated a pressure of $p = 60$ kPa from a penguin's feces trajectory. At what speed $v_0$ does the penguin "shoot" the faeces out if it normally flies $d = 60$ cm?<br>
+                Assumptions: $h = 40$ cm; $\theta = 30^\circ$; $g = 9.81$ m/s².
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> Identical kinematics to WS 2023-24 Problem 2.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$v_0 = \sqrt{\frac{g d^2}{2 \cos^2\theta (h + d \tan\theta)}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $v_0 =$ <strong>1.776 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">SS 2023</span>
+            <h2>Problem 8: Synchronous Satellite II</h2>
+            <div class="question">
+                At what altitude above the equator is a synchronous satellite (geostationary satellite) located?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> Identical to WS 2023-24 Problem 1.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $h = \sqrt[3]{\frac{\gamma \cdot M_E \cdot T^2}{4\pi^2}} - R_E =$ <strong>$3.59 \cdot 10^7$ m</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">SS 2019</span>
+            <h2>Problem 2: Centrifuge Acceleration</h2>
+            <div class="question">
+                A stationary centrifuge is accelerated from the start ($t = 0$ s) with an angular acceleration of $\alpha = 104.7$ 1/s² until the time $t = 15$ s.<br>
+                a) What speed (in revolutions per minute, rpm) is reached?<br>
+                b) How many revolutions were made during the acceleration period?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Angular velocity: $\omega(t) = \alpha \cdot t$. Convert rad/s to rpm by multiplying by $\frac{60}{2\pi}$.<br>
+                    b) Total angle covered: $\phi(t) = \frac{1}{2}\alpha t^2$. Divide by $2\pi$ to get the number of revolutions.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$n = \frac{\alpha \cdot t \cdot 60}{2\pi}$$
+                    b) $$N_{rev} = \frac{\frac{1}{2}\alpha t^2}{2\pi} = \frac{\alpha t^2}{4\pi}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $\omega = 104.7 \cdot 15 = 1570.5$ rad/s $\implies n = \frac{1570.5 \cdot 60}{2\pi} \approx$ <strong>15000 rpm</strong><br>
+                    b) $N_{rev} = \frac{104.7 \cdot (15)^2}{4\pi} = \frac{104.7 \cdot 225}{12.566} \approx$ <strong>1875 revolutions</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">SS 2019</span>
+            <h2>Problem 3: Centrifugal Governor</h2>
+            <div class="question">
+                A centrifugal governor has pendulum rods that are 100 mm long. The governor rotates at 120 revolutions per minute. What angle $\theta$ do the pendulum rods take with respect to the axis of rotation? (Mass of the rods is negligible).
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    The mass is in equilibrium. The vertical component of the tension $T$ balances gravity, and the horizontal component provides the centripetal force.<br>
+                    1) $$T \cos\theta = m g$$
+                    2) $$T \sin\theta = m \omega^2 r$$
+                    Since the radius of the circular path is $r = L \sin\theta$, substitute this into the second equation.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$T \sin\theta = m \omega^2 (L \sin\theta) \implies T = m \omega^2 L$$<br>
+                    Substitute $T$ back into equation 1:<br>
+                    $$(m \omega^2 L) \cos\theta = m g \implies \cos\theta = \frac{g}{\omega^2 L}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $\omega = 2\pi \cdot \frac{120}{60} = 4\pi \approx 12.57$ rad/s<br>
+                    $\cos\theta = \frac{9.81}{(12.57)^2 \cdot 0.1} = \frac{9.81}{15.8} \approx 0.621$<br>
+                    $\theta = \arccos(0.621) \approx$ <strong>51.6°</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">SS 2020</span>
+            <h2>Problem 1: Cliff Divers</h2>
+            <div class="question">
+                The cliff divers of Acapulco jump 35 m vertically. Since there are ledges of rock below that extend 5 m horizontally into the water, they need a horizontal run-up speed. How long does a jump take and what is the minimum horizontal take-off speed required to clear the rocks?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Horizontal projectile motion. The time of fall is dictated solely by vertical gravity. The required speed is the horizontal distance divided by the time.<br>
+                    $$y = \frac{1}{2}gt^2 \implies t = \sqrt{\frac{2y}{g}}$$
+                    $$x = v_x \cdot t \implies v_x = \frac{x}{t}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $t = \sqrt{\frac{2 \cdot 35}{9.81}} = \sqrt{7.13} \approx$ <strong>2.67 s</strong><br>
+                    $v_x = \frac{5}{2.67} \approx$ <strong>1.87 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">SS 2020</span>
+            <h2>Problem 2: Ferris Wheel Kinematics</h2>
+            <div class="question">
+                A Ferris wheel has a rotation period $T = 12$ s.<br>
+                a) What is the speed and radial acceleration for a person at $r = 5.6$ m?<br>
+                b) What orbital (tangential) acceleration $a_t$ does the person experience if the wheel makes exactly one full rotation ($2\pi$ rad) before coming to a stop after brakes are applied?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) $\omega = \frac{2\pi}{T}$. Speed $v = \omega r$. Radial accel $a_r = \omega^2 r$.<br>
+                    b) Kinematics of rotation: $\omega_f^2 = \omega_i^2 + 2\alpha \Delta\phi$. The final angular velocity is 0, and $\Delta\phi = 2\pi$. Tangential acceleration is $a_t = \alpha \cdot r$.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $\omega = \frac{2\pi}{12} \approx 0.52$ rad/s.<br>
+                     $v = 0.52 \cdot 5.6 \approx$ <strong>2.9 m/s</strong>.<br>
+                     $a_r = (0.52)^2 \cdot 5.6 \approx$ <strong>1.53 m/s²</strong>.<br><br>
+                    b) $$0 = \left(\frac{\pi}{6}\right)^2 + 2\alpha(2\pi) \implies 4\pi\alpha = -\frac{\pi^2}{36} \implies \alpha \approx -0.0218 \text{ rad/s}^2$$
+                    $a_t = \alpha \cdot r = -0.0218 \cdot 5.6 \approx$ <strong>-0.12 m/s²</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">SS 2020</span>
+            <h2>Problem 3: Connected Masses on Incline</h2>
+            <div class="question">
+                An inclined plane (30°) has a coefficient of sliding friction $\mu = 0.10$. A mass $m_1 = 20$ kg is on the plane, connected via a pulley to a hanging counterweight $m_2 = 5.0$ kg. What is the acceleration of the two masses?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Establish direction of motion: Downhill gravity component $F_{x1} = m_1 g \sin(30^\circ)$ vs counterweight $F_{w2} = m_2 g$. <br>
+                    Since $20 \sin(30^\circ) = 10 > 5$, the system accelerates down the incline. Friction opposes this motion.<br>
+                    Newton's Second Law for the entire system:<br>
+                    $$a = \frac{F_{net}}{m_{total}} = \frac{m_1 g \sin(30^\circ) - m_2 g - \mu m_1 g \cos(30^\circ)}{m_1 + m_2}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $F_{down} = 20 \cdot 9.81 \cdot 0.5 = 98.1$ N<br>
+                    $F_{counter} = 5 \cdot 9.81 = 49.05$ N<br>
+                    $F_{friction} = 0.1 \cdot 20 \cdot 9.81 \cdot \cos(30^\circ) \approx 16.99$ N<br><br>
+                    $$a = \frac{98.1 - 49.05 - 16.99}{25} = \frac{32.06}{25} \approx 1.28 \text{ m/s}^2$$<br>
+                    Result is <strong>1.28 m/s²</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2019/20</span>
+            <h2>Problem 1: Stunt Car Jump</h2>
+            <div class="question">
+                A stunt driver wants to jump over 8 cars standing next to each other. The 8 cars and the driver's car make a total length of 20 m and the jump takes place at a vertical height of 1.5 m above the cars. What minimum speed must the stunt driver have if the ramp is horizontal?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Horizontal projectile motion. The time $t$ in the air depends entirely on the height $h$. The horizontal velocity $v_x$ must cover the distance $s_x$ in that time.<br>
+                    $$y(t) = \frac{1}{2}gt^2 \implies t = \sqrt{\frac{2h}{g}}$$
+                    $$s_x = v_x \cdot t \implies v_x = \frac{s_x}{t}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$v_x = s_x \cdot \sqrt{\frac{g}{2h}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $t = \sqrt{\frac{2 \cdot 1.5}{9.81}} = \sqrt{0.3058} \approx 0.553$ s<br>
+                    $v_x = \frac{20}{0.553} \approx$ <strong>36.2 m/s</strong> (approx. 130 km/h)
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2019/20</span>
+            <h2>Problem 2: Train Cornering II</h2>
+            <div class="question">
+                A train travelling at constant speed travels through a flat curve with radius of $R = 275$ m. A pendulum hanging from the ceiling is deflected by an angle of 17.5° while cornering. What is the speed of the train?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> Identical to SS 2023 Problem 2.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$v = \sqrt{R \cdot g \cdot \tan\theta}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $v = \sqrt{275 \cdot 9.81 \cdot \tan(17.5^\circ)} \approx$ <strong>29.2 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2019/20</span>
+            <h2>Problem 3: Incline & Connected Masses</h2>
+            <div class="question">
+                An inclined plane with an inclination 30° has $\mu_{st} = 0.3$ and $\mu_{sl} = 0.10$. (Assuming counterweight $m_2 = 5.0$ kg from typical diagram).<br>
+                a) How big must $m_1$ at least be so it is not pulled upwards? What is the rope force at rest?<br>
+                b) What is the acceleration if $m_1 = 20$ kg, and what is the rope force?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Equilibrium limit: $F_{rope} = m_2 g$. For $m_1$ not to be pulled up, the downward forces (gravity component + static friction) must equal $F_{rope}$.<br>
+                    $$m_2 g = m_1 g \sin\theta + \mu_{st} m_1 g \cos\theta$$<br>
+                    b) If $m_1 = 20$ kg, it accelerates down. $$a = \frac{m_1 g \sin\theta - m_2 g - \mu_{sl} m_1 g \cos\theta}{m_1 + m_2}$$ Rope force: $F_T = m_2(g + a)$.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $m_1 = \frac{5}{\sin(30^\circ) + 0.3\cos(30^\circ)} = \frac{5}{0.5 + 0.26} \approx$ <strong>6.58 kg</strong>.<br>
+                    Rope Force $F = m_2 g = 5 \cdot 9.81 =$ <strong>49.05 N</strong>.<br><br>
+                    b) $a = \frac{20(9.81)(0.5) - 5(9.81) - 0.1(20)(9.81)(0.866)}{25} \approx$ <strong>1.28 m/s²</strong><br>
+                    $F_T = 5(9.81 + 1.28) =$ <strong>55.45 N</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2020-21</span>
+            <h2>Problem 2: Astronaut Training Device</h2>
+            <div class="question">
+                A horizontal circular path has a radius $R = 10$ m. The astronaut feels a radial acceleration of 10g.<br>
+                a) With what angular velocity $\omega$ and tangential speed $v$ must the device rotate?<br>
+                b) Name the force the person exerts on the arm, and the force the arm exerts on the person.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) $$a_r = \omega^2 R \implies \omega = \sqrt{\frac{a_r}{R}} \quad \text{and} \quad v = \omega R$$
+                    b) Newton's Third Law action-reaction pair.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $\omega = \sqrt{\frac{10 \cdot 9.81}{10}} = \sqrt{9.81} \approx$ <strong>3.13 rad/s</strong>.<br>
+                    $v = 3.13 \cdot 10 =$ <strong>31.3 m/s</strong>.<br>
+                    b) The force the person pulls on the arm is the outward <strong>Centrifugal Force</strong> (apparent force). The force the arm keeps the person on the path is the inward <strong>Centripetal Force</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 2: Mechanics</span><span class="exam-tag">WS 2020-21</span>
+            <h2>Problem 3: Snow on a Roof</h2>
+            <div class="question">
+                A roof has a slope of 30°.<br>
+                a) Minimum coefficient of static friction $\mu_{st}$ so the snow does not slide?<br>
+                b) If it begins to slide with sliding friction $\mu_{sl} = 0.2$, what is its acceleration and its speed at the end of the 5 m roof?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Equilibrium: Downhill force equals static friction. $$mg \sin\theta = \mu_{st} mg \cos\theta$$
+                    b) Net Force: $$ma = mg \sin\theta - \mu_{sl} mg \cos\theta$$ Kinematics: $$v = \sqrt{2as}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $\mu_{st} = \tan(30^\circ) \approx$ <strong>0.577</strong><br>
+                    b) $a = 9.81(\sin 30^\circ - 0.2\cos 30^\circ) = 9.81(0.5 - 0.173) \approx$ <strong>3.21 m/s²</strong>.<br>
+                    $v = \sqrt{2 \cdot 3.21 \cdot 5} = \sqrt{32.1} \approx$ <strong>5.66 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2021-22</span>
+            <h2>Problem 4: Energy Conservation (Spring & Friction)</h2>
+            <div class="question">
+                A wooden block ($m = 180$ g) is fixed to a massless horizontal spring. The sliding friction coefficient is $\mu = 0.3$. A force of 22 N compresses the spring by 18 cm. The block is then released. What velocity will the block reach when it slides back 18 cm to its original position?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Find spring constant: $$F = D \cdot s \implies D = \frac{F}{s}$$
+                    2. Energy balance: $$E_{spring} = E_{kin} + W_{friction}$$
+                    $$\frac{1}{2} D s^2 = \frac{1}{2} m v^2 + \mu m g s$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$v = \sqrt{\frac{D s^2 - 2 \mu m g s}{m}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $D = \frac{22}{0.18} = 122.2$ N/m<br>
+                    $v = \sqrt{\frac{122.2(0.18)^2 - 2(0.3)(0.180)(9.81)(0.18)}{0.180}} \approx$ <strong>4.6 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2021-22</span>
+            <h2>Problem 5: Inelastic Collision (Ballistic Pendulum)</h2>
+            <div class="question">
+                A bullet is fired vertically into a wooden block ($m = 1.4$ kg) that rests on a thin plate. On impact, the bullet ($m = 21$ g; $v = 310$ m/s) gets stuck in the block. How high is the block lifted?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Momentum conservation for collision: $$m_1 v_1 = (m_1 + m_2)u$$
+                    2. Energy conservation for height: $$\frac{1}{2}(m_1 + m_2)u^2 = (m_1 + m_2)gH$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$u = \frac{m_1 v_1}{m_1 + m_2}$$
+                    $$H = \frac{u^2}{2g}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $u = \frac{0.021 \cdot 310}{0.021 + 1.4} = \frac{6.51}{1.421} \approx 4.58$ m/s<br>
+                    $H = \frac{(4.58)^2}{2 \cdot 9.81} \approx$ <strong>1.07 m</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2021-22</span>
+            <h2>Problem 6: Rolling Motion (Hollow Cylinder)</h2>
+            <div class="question">
+                A pipe section (hollow cylinder, $m = 60$ kg, $d = 200$ mm) rolls down a 5.6 m tilted plane ($\epsilon = 21.5^\circ$) without slipping, starting from rest.<br><br>
+                a) What is the translational velocity $v$ at the end? (Note: $v = \omega \cdot r$)<br>
+                b) Determine the pipe's overall kinetic energy at the end.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Energy conservation: $E_{pot} = E_{kin, trans} + E_{kin, rot}$.<br>
+                    $$mgh = \frac{1}{2}mv^2 + \frac{1}{2}J\omega^2$$ For hollow cylinder, $J = mr^2$. Height $h = s \sin\epsilon$.<br>
+                    b) Overall kinetic energy is equal to the initial potential energy ($E_{kin, total} = mgh$).
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$mg s \sin\epsilon = \frac{1}{2}mv^2 + \frac{1}{2}(mr^2)\left(\frac{v}{r}\right)^2 \implies mg s \sin\epsilon = mv^2 \implies v = \sqrt{g s \sin\epsilon}$$
+                    b) $$E_{kin, total} = mg s \sin\epsilon$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $v = \sqrt{9.81 \cdot 5.6 \cdot \sin(21.5^\circ)} \approx$ <strong>4.5 m/s</strong><br>
+                    b) $E_{kin, total} = 60 \cdot 9.81 \cdot 5.6 \cdot \sin(21.5^\circ) \approx$ <strong>1215 J</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2022-23</span>
+            <h2>Problem 10: Vertical Jump</h2>
+            <div class="question">
+                A Red Kangaroo jumps 2.55 m vertically into the air. <br><br>
+                How long is it in the air before it returns to the ground? What is its takeoff velocity $v_0$?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Velocity: Energy conservation $$\frac{1}{2}mv_0^2 = mgh$$
+                    2. Time: Time to peak $t_{peak} = \frac{v_0}{g}$. Total time $t_{air} = 2 \cdot t_{peak}$.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$v_0 = \sqrt{2gh}$$
+                    $$t_{air} = 2 \cdot \frac{\sqrt{2gh}}{g} = 2\sqrt{\frac{2h}{g}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $v_0 = \sqrt{2 \cdot 9.81 \cdot 2.55} \approx$ <strong>7.07 m/s</strong><br>
+                    $t_{air} = 2 \cdot \frac{7.07}{9.81} \approx$ <strong>1.44 s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2022-23</span>
+            <h2>Problem 13: Vertical Spring Dynamics</h2>
+            <div class="question">
+                A vertically standing spring ($D = 300$ N/m) is compressed by $z_1 = -0.15$ m. A ball ($m = 0.3$ kg) is placed on it and released.<br><br>
+                a) What velocity does the ball reach at $z_0 = 0$ (relaxed state)?<br>
+                b) What height $H$ above its initial position can the ball reach?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Energy at $z_1$ equals energy at $z_0$: $$\frac{1}{2}Dz_1^2 = \frac{1}{2}mv_2^2 + mg|z_1|$$
+                    b) Energy at $z_1$ equals energy at max height $H$: $$\frac{1}{2}Dz_1^2 = mgH$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$v_2 = \sqrt{\frac{Dz_1^2 - 2mg|z_1|}{m}}$$
+                    b) $$H = \frac{Dz_1^2}{2mg}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $v_2 = \sqrt{\frac{300(-0.15)^2 - 2(0.3)(9.81)(0.15)}{0.3}} = \sqrt{22.5 - 2.94} \approx$ <strong>4.4 m/s</strong><br>
+                    b) $H = \frac{300(-0.15)^2}{2(0.3)(9.81)} = \frac{6.75}{5.886} \approx$ <strong>1.15 m</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2022-23</span>
+            <h2>Problem 14: Momentum & Energy (The Swan & Log)</h2>
+            <div class="question">
+                Log (45 kg) floats downstream at 8 km/h. Swan (8 kg) flies upstream at 10 km/h, lands on log, slides, and falls off at 2 km/h (upstream).<br><br>
+                a) Calculate speed of log immediately after attempt.<br>
+                b) How much energy is lost in the attempt?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Convert all to m/s. Let downstream be positive.<br>
+                    $v_{L1} = 8/3.6 = 2.22$ m/s, $v_{S1} = -10/3.6 = -2.78$ m/s, $v_{S2} = -2/3.6 = -0.56$ m/s.<br>
+                    a) Momentum: $$m_L v_{L1} + m_S v_{S1} = m_L v_{L2} + m_S v_{S2}$$
+                    b) Energy loss: $$\Delta E = E_{before} - E_{after}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$v_{L2} = \frac{m_L v_{L1} + m_S v_{S1} - m_S v_{S2}}{m_L}$$
+                    b) $$\Delta E = \left(\frac{1}{2}m_Lv_{L1}^2 + \frac{1}{2}m_Sv_{S1}^2\right) - \left(\frac{1}{2}m_Lv_{L2}^2 + \frac{1}{2}m_Sv_{S2}^2\right)$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $v_{L2} = \frac{45(2.22) + 8(-2.78) - 8(-0.56)}{45} \approx$ <strong>1.82 m/s</strong><br>
+                    b) $E_{before} = 111.1 + 30.9 = 142$ J. $E_{after} = 74.5 + 1.25 = 75.75$ J.<br>
+                    $\Delta E \approx$ <strong>65.6 J</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2022-23</span>
+            <h2>Problem 15: Angular Momentum of Earth</h2>
+            <div class="question">
+                a) Determine the angular momentum of the Earth around its axis of rotation (assume sphere, $T = 24$ h).<br>
+                b) What is the angular momentum of the Earth revolving around the Sun? (point mass, $r = 1.5 \cdot 10^{11}$ m, $T = 365$ days).
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) $$L = J\omega = \left(\frac{2}{5}MR^2\right)\left(\frac{2\pi}{T}\right)$$ Use $M_E = 6 \cdot 10^{24}$ kg, $R_E = 6.4 \cdot 10^6$ m.<br>
+                    b) $$L = mvr = m(\omega r)r = mr^2\left(\frac{2\pi}{T}\right)$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $L_{rot} = \frac{2}{5}(6 \cdot 10^{24})(6.4 \cdot 10^6)^2 \cdot \frac{2\pi}{86400} \approx$ <strong>$7.1 \cdot 10^{33}$ kg·m²/s</strong><br>
+                    b) $L_{rev} = (6 \cdot 10^{24})(1.5 \cdot 10^{11})^2 \cdot \frac{2\pi}{365 \cdot 86400} \approx$ <strong>$2.7 \cdot 10^{40}$ kg·m²/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2023-24</span>
+            <h2>Problem 4: Vertical Spring Dynamics</h2>
+            <div class="question">
+                A vertically standing spring ($D = 300$ N/m) is compressed by $z_1 = -0.15$ m. A ball ($m = 0.3$ kg) is placed on it and released.<br><br>
+                a) What velocity does the ball reach at $z_2 = 0$ (relaxed state)?<br>
+                b) What height $H$ above its initial position can the ball reach?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Energy Conservation: $$E_{spring} = E_{kin} + E_{pot}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$v_2 = \sqrt{\frac{D z_1^2 - 2mg|z_1|}{m}}$$
+                    b) $$H = \frac{D z_1^2}{2mg}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $v_2 = \sqrt{\frac{300(-0.15)^2 - 2(0.3)(9.81)(0.15)}{0.3}} \approx$ <strong>4.4 m/s</strong><br>
+                    b) $H = \frac{300(-0.15)^2}{2(0.3)(9.81)} \approx$ <strong>1.15 m</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2023-24</span>
+            <h2>Problem 6: Bullet in a Block</h2>
+            <div class="question">
+                A bullet of mass $m$ is fired into a stationary block of mass $M$ at a velocity $v_1$. The bullet-block system swings to a height $h$. Calculate the initial velocity of the bullet $v_1$ in terms of $m$, $M$, and $h$.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Momentum conservation: $$m \cdot v_1 = (m + M) \cdot u$$
+                    2. Energy conservation: $$\frac{1}{2}(m + M) \cdot u^2 = (m + M) \cdot g \cdot h$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    Solve energy equation for $u$: $$u = \sqrt{2gh}$$<br>
+                    Substitute $u$ into momentum equation: $$m \cdot v_1 = (m + M) \sqrt{2gh}$$
+                    $$v_1 = \frac{m + M}{m} \sqrt{2gh}$$
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2023</span>
+            <h2>Problem 4: Quarter Circle & Spring</h2>
+            <div class="question">
+                A mass $m = 1$ kg is released at height $h$ and travels frictionlessly through a quarter circle ($r = 2.0$ m).<br><br>
+                a) What is the velocity at C if the horizontal distance B-C is 3 m long with sliding friction $\mu_{sl} = 0.252$?<br>
+                b) What is the spring constant $D$ if the mass compresses the spring 20 cm beyond point C (where $\mu_{sl} = 0.10$)?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Energy at start = Energy at B = Energy at C + Work of friction.<br>
+                    $$mg r = \frac{1}{2}m v_B^2 \implies \frac{1}{2}mv_C^2 = \frac{1}{2}mv_B^2 - \mu_1 mg s_{BC}$$
+                    b) Energy at C = Spring Energy + Work of friction during compression $x$.<br>
+                    $$\frac{1}{2}m v_C^2 = \frac{1}{2}D x^2 + \mu_2 mg x$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $v_B = \sqrt{2gr} = \sqrt{39.24} = 6.26$ m/s.<br>
+                    $v_C = \sqrt{v_B^2 - 2\mu_1 g s_{BC}} = \sqrt{39.24 - 2(0.252)(9.81)(3)} = \sqrt{24.41} \approx$ <strong>4.94 m/s</strong><br><br>
+                    b) $$D = \frac{mv_C^2 - 2\mu_2 mg x}{x^2} = \frac{1(24.41) - 2(0.1)(1)(9.81)(0.2)}{0.2^2} = \frac{24.41 - 0.3924}{0.04} \approx 600 \text{ N/m}$$<br>
+                    Result is <strong>600 N/m</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2023</span>
+            <h2>Problem 5: Elastic Collision Bounce</h2>
+            <div class="question">
+                A ball with mass $m_1 = 0.8$ kg collides centrally and elastically with a second ball at rest. It bounces back with a speed that corresponds to a quarter of its original speed. What is the mass $m_2$ of the second ball?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    For 1D elastic collisions with $m_2$ initially at rest ($v_2 = 0$), the final velocity of $m_1$ is:<br>
+                    $$u_1 = \frac{m_1 - m_2}{m_1 + m_2} v_1$$<br>
+                    "Bounces back" means $u_1 = -0.25 v_1$.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$-0.25 = \frac{m_1 - m_2}{m_1 + m_2}$$
+                    $$-0.25m_1 - 0.25m_2 = m_1 - m_2 \implies 0.75m_2 = 1.25m_1 \implies m_2 = \frac{1.25}{0.75}m_1$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $m_2 = \frac{1.25}{0.75} \cdot 0.8 = \frac{5}{3} \cdot 0.8 \approx$ <strong>1.33 kg</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2019</span>
+            <h2>Problem 1: Basketball Rebounder</h2>
+            <div class="question">
+                The best rebounders in basketball have a vertical jump height of about 1.2 m.<br>
+                a) What is their initial take-off speed?<br>
+                b) How long are they in the air?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Energy conservation: Kinetic energy at takeoff converts entirely to potential energy at the peak height.<br>
+                    $$\frac{1}{2} m v_0^2 = m g h$$
+                    b) Time to reach the peak is $t_{peak} = \frac{v_0}{g}$. Total time in air is twice this amount.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$v_0 = \sqrt{2gh}$$
+                    b) $$t_{total} = 2 \frac{v_0}{g} = 2\sqrt{\frac{2h}{g}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $v_0 = \sqrt{2 \cdot 9.81 \cdot 1.2} = \sqrt{23.544} \approx$ <strong>4.85 m/s</strong><br>
+                    b) $t_{total} = 2 \cdot \frac{4.85}{9.81} \approx$ <strong>0.99 s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2019</span>
+            <h2>Problem 4: Spring Compression & Friction</h2>
+            <div class="question">
+                A block ($m = 2$ kg) slides over a horizontal surface ($\mu_{sl} = 0.30$). It hits a horizontal spring frontally at $v_0 = 1.3$ m/s and pushes it by a maximum of 12.6 cm.<br>
+                a) Determine the spring constant $D$.<br>
+                b) How big must the coefficient of static friction $\mu_{st}$ be at least so that the block stops at this turning point?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Energy Conservation: Initial kinetic energy is absorbed by the spring potential energy AND the work done by sliding friction.<br>
+                    $$\frac{1}{2}m v_0^2 = \frac{1}{2}D x^2 + \mu_{sl} m g x$$
+                    b) To remain stopped at maximum compression, the static friction force must be greater than or equal to the restoring spring force: $$F_{st} \ge F_{spring} \implies \mu_{st} m g \ge D x$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    a) $$D = \frac{m(v_0^2 - 2\mu_{sl}gx)}{x^2}$$
+                    b) $$\mu_{st} \ge \frac{Dx}{mg}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $D = \frac{2(1.3^2 - 2 \cdot 0.3 \cdot 9.81 \cdot 0.126)}{0.126^2} = \frac{2(1.69 - 0.742)}{0.015876} \approx$ <strong>119.5 N/m</strong><br>
+                    b) $\mu_{st} \ge \frac{119.5 \cdot 0.126}{2 \cdot 9.81} = \frac{15.06}{19.62} \approx$ <strong>0.77</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2019</span>
+            <h2>Problem 5: Ballistic Pendulum</h2>
+            <div class="question">
+                A ballistic pendulum is used to measure bullet speeds. A modeling clay mass $M$ hangs on a rope $L$. A projectile $m$ hits it, raising the center of gravity by a height $h$. What speed (as a function of $h$) did the bullet have before impact?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> This is the exact derivation from WS 2023-24 Problem 6.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    1. Energy: $u = \sqrt{2gh}$ (Velocity of block+bullet immediately after impact)<br>
+                    2. Momentum: $m v_1 = (m + M)u$<br>
+                    $$v_1 = \frac{m + M}{m} \sqrt{2gh}$$
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2019</span>
+            <h2>Problem 6: Elastic Collision</h2>
+            <div class="question">
+                A softball ($m_1 = 0.22$ kg) travelling at $v_1 = 7.5$ m/s collides centrally and elastically with a second ball initially at rest ($v_2 = 0$). After impact, the softball travels at $u_1 = -3.8$ m/s. <br>What is the mass $m_2$ of the second ball, and what is its speed $u_2$ after the impact?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    For a 1D elastic collision with a stationary target, the final velocity equations are:<br>
+                    $$u_1 = \frac{m_1 - m_2}{m_1 + m_2} v_1$$
+                    $$u_2 = \frac{2m_1}{m_1 + m_2} v_1$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    Solve for $m_2$ using the first equation:<br>
+                    $$\frac{-3.8}{7.5} = \frac{0.22 - m_2}{0.22 + m_2} \implies -0.5067 = \frac{0.22 - m_2}{0.22 + m_2}$$
+                    $$-0.111 - 0.5067 m_2 = 0.22 - m_2 \implies 0.4933 m_2 = 0.331 \implies m_2 \approx 0.67 \text{ kg}$$
+                    Result: <strong>0.67 kg</strong>.<br><br>
+                    Solve for $u_2$:<br>
+                    $$u_2 = \frac{2 \cdot 0.22}{0.22 + 0.67} \cdot 7.5 = \frac{0.44}{0.89} \cdot 7.5 \approx 3.71 \text{ m/s}$$
+                    Result: <strong>3.71 m/s</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2019</span>
+            <h2>Problem 7: Angular Momentum on a Disk</h2>
+            <div class="question">
+                A person (60 kg) stands on the edge of a stationary, frictionless circular disk ($r = 6.0$ m). The person starts running at $v = 4.2$ m/s along the edge.<br>
+                a) How large is the angular momentum of the person?<br>
+                b) With what angular velocity does the disk rotate if it has a moment of inertia $J = 1800 \text{ kg}\cdot\text{m}^2$?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Angular momentum of a point mass: $$L_{person} = m \cdot v \cdot r$$
+                    b) Conservation of angular momentum. Since the system starts from rest, $L_{total} = 0$.<br>
+                    $$L_{person} + L_{disk} = 0 \implies L_{disk} = -L_{person}$$ Also, $L_{disk} = J \cdot \omega_{disk}$.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $L_{person} = 60 \cdot 4.2 \cdot 6.0 =$ <strong>1512 kg·m²/s</strong><br>
+                    b) $1800 \cdot \omega_{disk} = -1512 \implies \omega_{disk} = \frac{-1512}{1800} =$ <strong>-0.84 rad/s</strong> (The negative sign indicates the disk rotates in the opposite direction to the person).
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2020</span>
+            <h2>Problem 4: Block and Spring</h2>
+            <div class="question">
+                A block of mass 2 kg slides over a horizontal surface ($\mu = 0.30$). The block hits a spring frontally at 1.3 m/s and pushes it by a max of 12.6 cm.<br>
+                a) Determine $D$. b) Minimum coefficient of static friction to stop it?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> This is exactly identical to SS 2019 Problem 4.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $D \approx$ <strong>119.5 N/m</strong><br>
+                    b) $\mu_{st} \ge$ <strong>0.77</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2020</span>
+            <h2>Problem 5: Ballistic Pendulum 2</h2>
+            <div class="question">
+                To measure the speed of projectiles, a ballistic pendulum is used. A sandbox of mass $M$ hangs on a rope. A projectile $m$ hits it, raising the center of gravity by $h$. What speed did the bullet have?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> Identical to SS 2019 Problem 5 and WS 2023-24 Problem 6.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$v_1 = \frac{m + M}{m} \sqrt{2gh}$$
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">SS 2020</span>
+            <h2>Problem 6: Stopping the Earth</h2>
+            <div class="question">
+                The Earth ($M = 6.0 \cdot 10^{24}$ kg, $R = 6.4 \cdot 10^6$ m, $T = 24$ h).<br>
+                a) Calculate its angular momentum (assume uniform sphere).<br>
+                b) Darth Vader wants to stop the rotation. How large must the torque $\tau$ be to stop it within one day?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) $$L = J\omega = \left(\frac{2}{5}MR^2\right)\left(\frac{2\pi}{T}\right)$$
+                    b) Newton's second law for rotation: $$\tau = \frac{\Delta L}{\Delta t}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $L = \frac{2}{5}(6 \cdot 10^{24})(6.4 \cdot 10^6)^2 \cdot \frac{2\pi}{86400} \approx$ <strong>$7.1 \cdot 10^{33}$ kg·m²/s</strong><br>
+                    b) $\Delta t = 24 \text{ hours} = 86400$ s.<br>
+                    $\tau = \frac{7.1 \cdot 10^{33}}{86400} \approx$ <strong>$8.2 \cdot 10^{28}$ N·m</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2019/20</span>
+            <h2>Problem 4: Spring Deflection & Friction</h2>
+            <div class="question">
+                A wooden block ($m = 0.62$ kg) is attached to a spring ($D = 180$ N/m). The block is at $x_1 = -5$ cm (compressed). Released, it slips beyond the zero position to a maximum deflection of $x_2 = +2.3$ cm (stretched). What is the sliding friction coefficient $\mu_{sl}$?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Energy Conservation. The initial potential energy in the spring is dissipated by the work done by friction and converted into the final (smaller) potential energy of the stretched spring.<br>
+                    Total distance traveled $s = |x_1| + x_2$.<br>
+                    $$\frac{1}{2} D x_1^2 = \frac{1}{2} D x_2^2 + W_{friction}$$ where $W_{friction} = \mu_{sl} \cdot m \cdot g \cdot s$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$\mu_{sl} = \frac{\frac{1}{2}D(x_1^2 - x_2^2)}{m \cdot g \cdot (|x_1| + x_2)}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $E_i = 0.5 \cdot 180 \cdot (-0.05)^2 = 0.225$ J<br>
+                    $E_f = 0.5 \cdot 180 \cdot (0.023)^2 = 0.04761$ J<br>
+                    $s = 0.05 + 0.023 = 0.073$ m<br>
+                    $\mu_{sl} = \frac{0.225 - 0.04761}{0.62 \cdot 9.81 \cdot 0.073} = \frac{0.17739}{0.4439} \approx$ <strong>0.40</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2019/20</span>
+            <h2>Problem 5: Penetrating Bullet</h2>
+            <div class="question">
+                A ball of mass $m = 12$ g flying at $v_i = 190$ m/s penetrates a stationary wooden block $M = 2.0$ kg. After penetration, the ball exits at $v_f = 150$ m/s. How fast does the block move afterwards? (Frictionless surface).
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Conservation of Momentum (since there are no external forces).<br>
+                    $$p_{initial} = p_{final}$$
+                    $$m \cdot v_i + M \cdot 0 = m \cdot v_f + M \cdot V_{block}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$V_{block} = \frac{m(v_i - v_f)}{M}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $V_{block} = \frac{0.012(190 - 150)}{2.0} = \frac{0.012(40)}{2.0} = \frac{0.48}{2.0} =$ <strong>0.24 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2019/20</span>
+            <h2>Problem 6: Stopping the Earth II</h2>
+            <div class="question">
+                Earth rotation: Calculate the angular momentum, and the required torque for Darth Vader to stop the Earth in 1 day.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> Identical to SS 2020 Problem 6.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $L \approx$ <strong>$7.1 \cdot 10^{33}$ kg·m²/s</strong><br>
+                    b) $\tau = \frac{\Delta L}{\Delta t} = \frac{7.1 \cdot 10^{33}}{86400} \approx$ <strong>$8.2 \cdot 10^{28}$ N·m</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2020-21</span>
+            <h2>Problem 1: Trampoline Jumpers</h2>
+            <div class="question">
+                Two children jump on trampolines. Child 1 jumps $1.5 \times$ as high as Child 2. Child 2 has an initial speed of 5.0 m/s.<br>
+                a) What is the maximum height of the second child?<br>
+                b) What is the initial velocity of the first child?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Energy conservation: $$\frac{1}{2} m v^2 = m g h \implies h = \frac{v^2}{2g} \quad \text{and} \quad v = \sqrt{2gh}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $h_2 = \frac{(5.0)^2}{2 \cdot 9.81} = \frac{25}{19.62} \approx$ <strong>1.27 m</strong><br>
+                    b) $h_1 = 1.5 \cdot h_2 = 1.5(1.27) = 1.91$ m.<br>
+                    $v_1 = \sqrt{2 \cdot 9.81 \cdot 1.91} \approx$ <strong>6.12 m/s</strong> (Alternatively: $v_1 = \sqrt{1.5} \cdot v_2$).
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2020-21</span>
+            <h2>Problem 4: Aircraft Carrier Jet</h2>
+            <div class="question">
+                A jet ($m = 20$ t) takes off on a 90 m runway. Engines exert a constant force $F_{eng} = 130$ kN. A catapult provides an additional force (determined by the area under a graph, let's call it $W_{cat}$).<br>
+                Derive the general equation for the final speed $v$ at the end of the runway.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Use the Work-Energy Theorem. The total work done equals the change in kinetic energy.<br>
+                    $$W_{total} = W_{engines} + W_{catapult} = E_{kin} = \frac{1}{2}m v^2$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$W_{engines} = F_{eng} \cdot s$$
+                    $$W_{catapult} = \text{Area under the } F(x) \text{ graph}$$
+                    $$v = \sqrt{\frac{2(F_{eng} \cdot s + W_{catapult})}{m}}$$
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2020-21</span>
+            <h2>Problem 5: Alpha Decay Momentum</h2>
+            <div class="question">
+                An atomic nucleus ($m_0 = 222$ u) moving at $v_0 = 500$ m/s emits an alpha particle ($m_\alpha = 4$ u) forward. The new nucleus ($m_n = 218$ u) slows down to $v_n = 450$ m/s. What is the speed of the alpha particle?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Conservation of momentum. The initial momentum of the parent nucleus equals the sum of the momenta of the alpha particle and the daughter nucleus.<br>
+                    $$m_0 \cdot v_0 = m_\alpha \cdot v_\alpha + m_n \cdot v_n$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$v_\alpha = \frac{m_0 v_0 - m_n v_n}{m_\alpha}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $v_\alpha = \frac{222(500) - 218(450)}{4} = \frac{111000 - 98100}{4} = \frac{12900}{4} =$ <strong>3225 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 3: Conservation</span><span class="exam-tag">WS 2020-21</span>
+            <h2>Problem 6: Flywheel Energy Storage</h2>
+            <div class="question">
+                How much energy can be stored in a flywheel disk ($m = 20$ t) if it has a diameter of $D = 20$ m ($r = 10$ m) and operates at 100 revolutions/min?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Rotational kinetic energy: $$E_{rot} = \frac{1}{2} J \omega^2$$
+                    Moment of inertia for a uniform disk: $$J = \frac{1}{2} m r^2$$
+                    Angular velocity: $$\omega = 2\pi \cdot f = 2\pi \frac{n}{60}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$E_{rot} = \frac{1}{4} m r^2 \omega^2$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $\omega = 2\pi \frac{100}{60} \approx 10.47$ rad/s<br>
+                    $E_{rot} = 0.25 \cdot 20000 \cdot (10)^2 \cdot (10.47)^2 = 500000 \cdot 109.6 \approx$ <strong>$54.8 \cdot 10^6$ J (or 54.8 MJ)</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 4: Oscillations</span><span class="exam-tag">WS 2021-22</span>
+            <h2>Problem 7: Harmonic Oscillation</h2>
+            <div class="question">
+                A glass block ($m = 3$ kg) fixed to a horizontal spring oscillates with an amplitude of $y_{max} = 4$ cm and a period interval of $T = 2$ s. What is the block's maximum velocity?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    In harmonic oscillation, maximum velocity $v_{max} = \omega \cdot y_{max}$, where $\omega = \frac{2\pi}{T}$.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$v_{max} = \frac{2\pi}{T} \cdot y_{max}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $v_{max} = \frac{2\pi}{2} \cdot 0.04 = \pi \cdot 0.04 \approx$ <strong>0.13 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 4: Oscillations</span><span class="exam-tag">WS 2022-23</span>
+            <h2>Problem 17: Pendulum Oscillation</h2>
+            <div class="question">
+                The length of the thread of a planar pendulum is $L = 0.68$ m and the pendulum is released at a small angle of $\beta = 8^\circ$.<br><br>
+                At what frequency $f_0$ does the pendulum oscillate, and what is the maximum velocity $v_{max}$ when passing through the lowest point?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. Frequency: $$\omega = \sqrt{\frac{g}{L}} \implies f_0 = \frac{\omega}{2\pi}$$
+                    2. Velocity: Energy conservation. $$mgh = \frac{1}{2}mv_{max}^2$$ where $h = L - L\cos\beta$.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$f_0 = \frac{1}{2\pi}\sqrt{\frac{g}{L}}$$
+                    $$v_{max} = \sqrt{2gL(1 - \cos\beta)}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $f_0 = \frac{1}{2\pi}\sqrt{\frac{9.81}{0.68}} \approx$ <strong>0.6 Hz</strong><br>
+                    $v_{max} = \sqrt{2 \cdot 9.81 \cdot 0.68(1 - \cos 8^\circ)} = \sqrt{13.34(0.0097)} \approx$ <strong>0.36 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 4: Oscillations</span><span class="exam-tag">WS 2023-24</span>
+            <h2>Problem 8: Oscillations and the Moon</h2>
+            <div class="question">
+                a) A mass ($m_1 = 4$ kg) attached to a vertically hanging spring oscillates with a period of 2 s. What is the period if replaced with $m_2 = 6$ kg?<br>
+                b) Would the 6 kg mass-spring system oscillate on the Moon (i) with the same circular frequency and (ii) about the same equilibrium position?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) $T = 2\pi\sqrt{\frac{m}{D}}$. Find $D$ first, then $T_2$.<br>
+                    b) Check formulas for $\omega$ and equilibrium position $y_0 = \frac{mg}{D}$ for $g$ dependency.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $D = \frac{4\pi^2 m_1}{T_1^2} = \frac{4\pi^2 \cdot 4}{4} = 4\pi^2$ N/m.<br>
+                    $T_2 = 2\pi\sqrt{\frac{6}{4\pi^2}} = \sqrt{6} \approx$ <strong>2.45 s</strong>.<br>
+                    b) (i) <strong>Yes</strong>, circular frequency $\omega = \sqrt{\frac{D}{m}}$ doesn't depend on $g$.<br>
+                    (ii) <strong>No</strong>, equilibrium depends on weight ($F_W = F_S \implies m \cdot g = D \cdot y_0$). Since lunar $g$ is smaller, the equilibrium position changes.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 4: Oscillations</span><span class="exam-tag">SS 2023</span>
+            <h2>Problem 6: Doppler Effect Convoy</h2>
+            <div class="question">
+                Thomas drives his Ferrari at speed $v_F$. His loudspeakers emit a sound wave $f_S$. What frequency $f_E$ does Higgins, driving a Porsche at a constant distance behind the Ferrari, hear?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz & Explanation:</span><br>
+                    The Doppler equation is $$f_E = f_S \frac{c \pm v_O}{c \mp v_S}$$
+                    Since Higgins drives "at a constant distance", their relative velocity is zero (i.e., $v_O = v_S$). The shift caused by the source moving away is perfectly canceled out by the observer chasing at the exact same speed.<br><br>
+                    Therefore, <strong>$f_E = f_S$</strong> (No Doppler shift occurs).
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 4: Oscillations</span><span class="exam-tag">SS 2019</span>
+            <h2>Problem 9: Torsional Pendulum</h2>
+            <div class="question">
+                Experiment determining moment of inertia: Angular directivity of the wire is $D^* = 0.029$ Nm. The torsional vibration of the metal rod alone has a period of $T_0 = 0.85$ s. You attach two additional discs symmetrically. Determine the generalized formula for the moment of inertia.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    The period of a torsional pendulum is $$T = 2\pi\sqrt{\frac{J_{total}}{D^*}}$$
+                    First, find the moment of inertia of the empty rod ($J_{rod}$) using $T_0$. Then, the total moment of inertia with the discs is calculated from the new period $T_1$.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term & Calculation:</span><br>
+                    $$J_{rod} = D^* \left(\frac{T_0}{2\pi}\right)^2 = 0.029 \left(\frac{0.85}{2\pi}\right)^2 \approx 5.3 \cdot 10^{-4} \text{ kg}\cdot\text{m}^2$$
+                    For any given period $T_x$ measured during the experiment, the total moment of inertia is:<br>
+                    $$J_{total} = D^* \left(\frac{T_x}{2\pi}\right)^2$$
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 4: Oscillations</span><span class="exam-tag">SS 2020</span>
+            <h2>Problem 7: Harmonic Oscillation Equation</h2>
+            <div class="question">
+                At $t=0$, a mass ($m = 650$ g) resting on a horizontal frictionless surface attached to a spring ($D = 185$ N/m) is hit by a hammer, giving it an initial velocity of $v_0 = 2.26$ m/s.<br>
+                Determine the angular frequency $\omega$ and amplitude $A$, and write the oscillation function $y(t)$.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    1. $\omega = \sqrt{\frac{D}{m}}$<br>
+                    2. In harmonic motion, max velocity happens at equilibrium (where it was hit). $$v_{max} = \omega \cdot A \implies A = \frac{v_0}{\omega}$$
+                    3. Since it starts at equilibrium ($y=0$) and moves forward, it's a sine function: $$y(t) = A \sin(\omega t)$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $\omega = \sqrt{\frac{185}{0.650}} = \sqrt{284.6} \approx$ <strong>16.87 rad/s</strong><br>
+                    $A = \frac{2.26}{16.87} \approx$ <strong>0.134 m</strong><br>
+                    Function: <strong>$y(t) = 0.134 \cdot \sin(16.87 \cdot t)$</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 4: Oscillations</span><span class="exam-tag">WS 2019/20</span>
+            <h2>Problem 7: Pendulum Oscillation II</h2>
+            <div class="question">
+                The length of a thread pendulum is 0.68 m and it is placed at an angle 12° from the vertical.<br>
+                a) With what frequency does the pendulum weight swing?<br>
+                b) What is the orbital velocity of the weight as it passes through the lowest point?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Frequency: $$f = \frac{1}{T} = \frac{1}{2\pi}\sqrt{\frac{g}{L}}$$
+                    b) Energy conservation: Potential energy at 12° converts to kinetic energy at the bottom. $$h = L - L\cos\theta = L(1-\cos\theta)$$
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$v_{max} = \sqrt{2gL(1 - \cos\theta)}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $f = \frac{1}{2\pi}\sqrt{\frac{9.81}{0.68}} \approx$ <strong>0.60 Hz</strong><br>
+                    b) $v = \sqrt{2(9.81)(0.68)(1 - \cos 12^\circ)} = \sqrt{13.34(0.0218)} = \sqrt{0.291} \approx$ <strong>0.54 m/s</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 4: Oscillations</span><span class="exam-tag">WS 2020-21</span>
+            <h2>Problem 7: Shaking Sieve Oscillator</h2>
+            <div class="question">
+                A shaking sieve produces a harmonic oscillation perpendicular to the earth's surface with an amplitude of $A = 50$ mm. How high must the frequency at least be so that stones lying on the sieve can lift off?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    For stones to lift off, the maximum downward acceleration of the sieve must equal or exceed the acceleration due to gravity ($g$).<br>
+                    $$a_{max} = \omega^2 \cdot A = g$$
+                    Since $\omega = 2\pi f$, substitute to find $f$.
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$f = \frac{1}{2\pi}\sqrt{\frac{g}{A}}$$
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    $f = \frac{1}{2\pi}\sqrt{\frac{9.81}{0.050}} = \frac{1}{2\pi}\sqrt{196.2} = \frac{14.0}{6.28} \approx$ <strong>2.23 Hz</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 5: Fluids</span><span class="exam-tag">WS 2021-22</span>
+            <h2>Problem 9: Falling-Ball Viscosimeter</h2>
+            <div class="question">
+                In the lab, you have worked with a falling-ball viscosimeter. At which velocity $v$ will the motion of the ball become uniform? Calculate $v$ in general terms.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    Motion is uniform when terminal velocity is reached, i.e., net force is zero. <br>
+                    $$F_{Weight} = F_{Buoyancy} + F_{Friction}$$
+                    $$m \cdot g = \rho_{fluid} \cdot g \cdot V + 6\pi\eta r v \left(1 + 2.4 \frac{r}{r'}\right)$$ (Stokes' drag with wall correction).
+                </div>
+                <div class="step">
+                    <span class="step-title">General Term:</span><br>
+                    $$6\pi\eta r v \left(1 + 2.4 \frac{r}{r'}\right) = mg - \rho_{fluid} g V$$
+                    $$v = \frac{m \cdot g - \rho \cdot g \cdot V}{6\pi \cdot \eta \cdot r \left(1 + 2.4\frac{r}{r'}\right)}$$
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 5: Fluids</span><span class="exam-tag">WS 2023-24</span>
+            <h2>Problem 9: Falling Ball Viscosimeter Theory</h2>
+            <div class="question">
+                a) Formulate the balance of forces acting on the ball in a falling-ball viscosimeter.<br>
+                b) Derive the equation $v = \sqrt{\frac{e}{m}} \sqrt{2U}$ using energy considerations for measuring an electron's specific charge.
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz & General Term:</span><br>
+                    a) At terminal velocity, forces sum to zero: Downward Weight force equals upward Buoyant force plus Friction (Stokes' drag).<br>
+                    $$F_W = F_B + F_F \implies m \cdot g = \rho_{fluid} \cdot V \cdot g + 6\pi\eta r v$$
+                    b) Energy of accelerated electron: Electric potential energy converts to kinetic energy.<br>
+                    $$E_{el} = E_{kin} \implies e \cdot U = \frac{1}{2} m \cdot v^2$$
+                    Solve for $v$: $$v^2 = \frac{2eU}{m} \implies v = \sqrt{\frac{e}{m} \cdot 2U}$$
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 5: Fluids</span><span class="exam-tag">SS 2023</span>
+            <h2>Problem 9: Wine Viscosity</h2>
+            <div class="question">
+                Anjuli measures wine viscosity. Ball diameter 2 mm, cylinder inner diameter 3 cm. Wine density 0.997 g/cm³, ball mass 30 mg. Uniform falling speed 0.1 m/s.<br>
+                a) What is the viscosity?<br>
+                b) What parameter did she forget that must be included?<br>
+                c) How much did she spend if 1 L costs €59.99? (Cylinder height 140 cm)<br>
+                d) What is the colour of the wine?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz:</span><br>
+                    a) Force balance: $$F_W = F_B + F_F \implies mg = \rho_{fl} V_K g + 6\pi\eta r v \left(1 + 2.4\frac{r}{r'}\right)$$ Solve for $\eta$.<br>
+                    c) Volume of cylinder: $V = \pi r'^2 h$. Convert to Liters.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $V_K = \frac{4}{3}\pi (0.001)^3 = 4.19 \cdot 10^{-9}$ m³.<br>
+                    $$\eta = \frac{mg - \rho_{fl} V_K g}{6\pi r v \left(1 + 2.4\frac{r}{r'}\right)} = \frac{30\cdot 10^{-6}(9.81) - 997(4.19\cdot 10^{-9})(9.81)}{6\pi(0.001)(0.1)\left(1 + 2.4\left(\frac{0.001}{0.015}\right)\right)} \approx 116 \text{ mPa}\cdot\text{s}$$
+                    Result is <strong>116 mPa·s</strong>.<br><br>
+                    b) She forgot the <strong>Temperature</strong>, as viscosity is highly temperature-dependent.<br><br>
+                    c) $V_{cyl} = \pi(0.015)^2(1.4) \approx 0.00099 \text{ m}^3 = 0.99 \text{ L} \approx 1 \text{ L}$. She spent <strong>€59.99</strong>.<br><br>
+                    d) Dornfelder is a red grape, so the wine is <strong>red / dark</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 5: Fluids</span><span class="exam-tag">SS 2020</span>
+            <h2>Problem 8: Viscosimeter Density</h2>
+            <div class="question">
+                a) At what speed does uniform movement occur in a falling ball viscometer? Calculate $v$ generally.<br>
+                b) How would you calculate the density of the ball material $\rho_k$ using the measured values?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Ansatz & General Term:</span><br>
+                    a) Same as WS 2021-22 Problem 9. $$F_W = F_B + F_F \implies v = \frac{mg - \rho_{fl}Vg}{6\pi\eta r\left(1 + 2.4 \frac{r}{r'}\right)}$$
+                    b) To find the density of the ball $\rho_k$, substitute $m = \rho_k \cdot V$ into the force balance equation and solve for $\rho_k$:<br>
+                    $$\rho_k V g = \rho_{fl} V g + 6\pi\eta r v$$
+                    $$\rho_k = \rho_{fl} + \frac{6\pi\eta r v}{V g}$$ Since $V = \frac{4}{3}\pi r^3$, this simplifies to:<br>
+                    $$\rho_k = \rho_{fl} + \frac{9\eta v}{2r^2 g}$$ (ignoring wall correction for simplicity, or include the bracketed term if wall correction is required).
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <span class="module-tag">Module 5: Fluids</span><span class="exam-tag">WS 2020-21</span>
+            <h2>Problem 9: Viscosity of Riesling</h2>
+            <div class="question">
+                Anjuli measures wine viscosity in a lab.<br>
+                a) What is the value for dynamic viscosity $\eta$?<br>
+                b) What parameter did she forget?<br>
+                c) How much money did she spend if 1L costs €59.99?<br>
+                d) What color is the wine (Riesling)?
+            </div>
+            <button class="btn-reveal" onclick="toggleSolution(this)">Reveal Solution</button>
+            <div class="solution-section">
+                <div class="step">
+                    <span class="step-title">Note:</span> The numerical data and physical setup are identical to SS 2023 Problem 9.
+                </div>
+                <div class="step">
+                    <span class="step-title">Calculation:</span><br>
+                    a) $\eta \approx$ <strong>116 mPa·s</strong><br>
+                    b) She forgot the <strong>Temperature</strong>, as viscosity is highly dependent on it.<br>
+                    c) Volume is approx 1 L, so she spent <strong>€59.99</strong>.<br>
+                    d) Riesling is a white grape, so the wine color is <strong>White / Pale Yellow</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="changeSlide(-1)">&#10094; Previous</button>
+            <span id="slide-counter" style="align-self: center; font-weight: bold; color: var(--primary);"></span>
+            <button onclick="changeSlide(1)">Next &#10095;</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const counter = document.getElementById('slide-counter');
+
+        function updateSlideView() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                const solution = slide.querySelector('.solution-section');
+                if(solution) {
+                    solution.classList.remove('visible');
+                    slide.querySelector('.btn-reveal').textContent = "Reveal Solution";
+                }
+                if (index === currentSlideIndex) {
+                    slide.classList.add('active');
+                }
+            });
+            counter.textContent = `Problem ${currentSlideIndex + 1} of ${slides.length}`;
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex >= slides.length) {
+                currentSlideIndex = 0; 
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = slides.length - 1; 
+            }
+            updateSlideView();
+        }
+
+        function toggleSolution(button) {
+            const solution = button.nextElementSibling;
+            if (solution.classList.contains('visible')) {
+                solution.classList.remove('visible');
+                button.textContent = "Reveal Solution";
+            } else {
+                solution.classList.add('visible');
+                button.textContent = "Hide Solution";
+            }
+        }
+
+        // Initialize view
+        updateSlideView();
+    </script>
+</body>
+</html>
